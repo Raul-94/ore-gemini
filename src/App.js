@@ -454,7 +454,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
                     setSleighModalOpen(false);
                     onGoShop();
                   }}
-                  className="flex-1 bg-gradient-to-b from-[#E5C46B] via-[#D4AF37] to-[#B68B2C] hover:brightness-105 text-[#121212] font-bold py-3.5 px-5 uppercase text-xs tracking-[0.2em] rounded transition shadow-lg cursor-pointer"
+                  className={`flex-1 py-3.5 px-5 ${BTN_GOLD_PRIMARY}`}
                 >
                   Explorar la tienda
                 </button>
@@ -462,7 +462,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
               <button
                 type="button"
                 onClick={() => setSleighModalOpen(false)}
-                className="flex-1 bg-black/35 hover:bg-black/55 text-[#E5C46B] border border-[#D4AF37]/80 font-semibold py-3.5 px-5 uppercase text-xs tracking-[0.2em] rounded transition cursor-pointer"
+                className={`flex-1 py-3.5 px-5 ${BTN_GOLD_OUTLINE}`}
               >
                 Cerrar
               </button>
@@ -481,11 +481,12 @@ const HERO_CEL_IMAGE =
 const MP_ISOTIPO_URL =
   'https://gxjpsfchccljmnpdyegn.supabase.co/storage/v1/object/public/product-images/mp-isotipo.svg';
 
+// Brillo champagne luminoso hacia el centro y más cálido/apagado hacia los costados (Opción A) + tipografía serif elegante (Opción B)
 const BTN_GOLD_PRIMARY =
-  'bg-gradient-to-b from-[#E5C46B] via-[#D4AF37] to-[#B68B2C] hover:brightness-105 text-[#121212] font-semibold tracking-[0.2em] uppercase text-xs transition shadow-lg cursor-pointer';
+  'font-serif bg-[linear-gradient(90deg,#B78E38_0%,#D6B25E_24%,#E8CC7E_50%,#D6B25E_76%,#B78E38_100%)] hover:brightness-105 text-[#141414] font-semibold tracking-[0.22em] uppercase text-xs transition shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_rgba(0,0,0,0.45)] cursor-pointer';
 
 const BTN_GOLD_OUTLINE =
-  'bg-black/35 hover:bg-black/55 text-[#E5C46B] border border-[#D4AF37]/85 hover:border-[#E5C46B] font-semibold tracking-[0.2em] uppercase text-xs transition cursor-pointer';
+  'font-serif bg-black/45 hover:bg-black/65 text-[#E3C474] border border-[#D4B05A]/80 hover:border-[#E8CC7E] font-medium tracking-[0.22em] uppercase text-xs transition cursor-pointer';
 
 const VIEW_TO_HASH = {
   home: '#/',
@@ -1248,13 +1249,11 @@ export default function App() {
           <div>
             <section className="relative min-h-[82vh] flex items-end md:items-center justify-center md:justify-start text-center md:text-left px-4 sm:px-10 lg:px-20 pt-24 pb-12 md:py-16 overflow-hidden">
               <div className="absolute inset-0 z-0">
-                {/* Celular: alianzas arriba, texto y botones debajo */}
                 <img
                   src={HERO_CEL_IMAGE}
                   alt="Joyería ORE"
                   className="w-full h-full object-cover object-top md:hidden opacity-95"
                 />
-                {/* PC: alianzas a un costado, texto y botones centrados a la izquierda */}
                 <img
                   src={HERO_PC_IMAGE}
                   alt="Joyería ORE"
@@ -1276,13 +1275,13 @@ export default function App() {
                 <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                   <button
                     onClick={openStepCatalog}
-                    className={`${BTN_GOLD_PRIMARY} px-8 py-3.5 rounded-sm`}
+                    className={`${BTN_GOLD_PRIMARY} px-8 py-3.5 rounded-none`}
                   >
                     Ver Catalogo
                   </button>
                   <button
                     onClick={() => navigateToView('gold')}
-                    className={`${BTN_GOLD_OUTLINE} px-8 py-3.5 rounded-sm`}
+                    className={`${BTN_GOLD_OUTLINE} px-8 py-3.5 rounded-none`}
                   >
                     Vender mi oro
                   </button>
@@ -1387,7 +1386,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={openStepCatalog}
-                        className={`${BTN_GOLD_OUTLINE} px-3.5 py-2.5 rounded`}
+                        className={`${BTN_GOLD_OUTLINE} px-3.5 py-2.5 rounded-none`}
                       >
                         Ver por Categoría y Material
                       </button>
@@ -1472,13 +1471,13 @@ export default function App() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => setFilterMaterial('Todos')}
-                          className={`${BTN_GOLD_OUTLINE} px-3 py-2 rounded`}
+                          className={`${BTN_GOLD_OUTLINE} px-3 py-2 rounded-none`}
                         >
                           Cambiar Material
                         </button>
                         <button
                           onClick={() => { setFilterCategory('Todos'); setFilterMaterial('Todos'); }}
-                          className={`${BTN_GOLD_PRIMARY} px-3 py-2 rounded`}
+                          className={`${BTN_GOLD_PRIMARY} px-3 py-2 rounded-none`}
                         >
                           Ver todas las Categorías
                         </button>
@@ -1547,7 +1546,7 @@ export default function App() {
                       </div>
                       <button
                         onClick={() => setFilterCategory('Todos')}
-                        className={`${BTN_GOLD_OUTLINE} px-4 py-2 rounded`}
+                        className={`${BTN_GOLD_OUTLINE} px-4 py-2 rounded-none`}
                       >
                         Volver a Categorías
                       </button>
@@ -1820,7 +1819,7 @@ export default function App() {
                         addToCart(selectedProduct, undefined, { openCart: false, showToast: false });
                         setCheckoutModalOpen(true);
                       }}
-                      className={`w-full py-4 px-6 rounded-sm flex items-center justify-center gap-2 ${
+                      className={`w-full py-4 px-6 rounded-none flex items-center justify-center gap-2 ${
                         Number(selectedProduct.stock ?? 0) > 0
                           ? BTN_GOLD_PRIMARY
                           : 'bg-white/10 text-ore-muted border border-white/10 uppercase text-xs tracking-widest font-semibold rounded-sm cursor-not-allowed'
@@ -1837,7 +1836,7 @@ export default function App() {
                         onClick={() => {
                           addToCart(selectedProduct, undefined, { openCart: false, showToast: true });
                         }}
-                        className={`w-full py-3.5 px-6 rounded-sm flex items-center justify-center gap-2 ${BTN_GOLD_OUTLINE}`}
+                        className={`w-full py-3.5 px-6 rounded-none flex items-center justify-center gap-2 ${BTN_GOLD_OUTLINE}`}
                       >
                         <span>Agregar al carrito</span>
                       </button>
@@ -1933,7 +1932,7 @@ export default function App() {
                     href={goldAdvisorWhatsappUrl || 'https://wa.me/5492613737159'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-full max-w-sm py-3.5 px-6 rounded-sm inline-flex items-center justify-center ${BTN_GOLD_PRIMARY}`}
+                    className={`w-full max-w-sm py-3.5 px-6 rounded-none inline-flex items-center justify-center ${BTN_GOLD_PRIMARY}`}
                   >
                     Iniciar atención personalizada
                   </a>
@@ -2076,7 +2075,7 @@ export default function App() {
                   <button
                     type="submit"
                     disabled={!goldForm.acceptedTerms || goldSubmitting}
-                    className={`w-full py-4 rounded-sm ${
+                    className={`w-full py-4 rounded-none ${
                       goldForm.acceptedTerms && !goldSubmitting
                         ? BTN_GOLD_PRIMARY
                         : 'bg-white/10 text-ore-muted uppercase text-xs tracking-widest font-semibold rounded-sm cursor-not-allowed'
@@ -2199,7 +2198,7 @@ export default function App() {
                       {showPassword ? 'Ocultar' : 'Ver'}
                     </button>
                   </div>
-                  <button type="submit" className={`w-full py-3 rounded-sm ${BTN_GOLD_PRIMARY}`}>
+                  <button type="submit" className={`w-full py-3 rounded-none ${BTN_GOLD_PRIMARY}`}>
                     Desbloquear Panel
                   </button>
                 </form>
@@ -2302,7 +2301,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => addToCart(sug, undefined, { openCart: false, showToast: true })}
-                        className={`shrink-0 py-1.5 px-2.5 rounded-sm inline-flex items-center gap-1 ${BTN_GOLD_OUTLINE}`}
+                        className={`shrink-0 py-1.5 px-2.5 rounded-none inline-flex items-center gap-1 ${BTN_GOLD_OUTLINE}`}
                       >
                         <Plus size={12} />
                         <span>Agregar</span>
@@ -2335,7 +2334,7 @@ export default function App() {
                     setCartOpen(false);
                     setCheckoutModalOpen(true);
                   }}
-                  className={`w-full py-3 sm:py-4 rounded-sm ${BTN_GOLD_PRIMARY}`}
+                  className={`w-full py-3 sm:py-4 rounded-none ${BTN_GOLD_PRIMARY}`}
                 >
                   Iniciar compra
                 </button>
@@ -2441,7 +2440,7 @@ export default function App() {
               </div>
 
               <div className="pt-2">
-                <button onClick={() => setSizeModalOpen(false)} className={`w-full py-3.5 rounded-sm ${BTN_GOLD_PRIMARY}`}>
+                <button onClick={() => setSizeModalOpen(false)} className={`w-full py-3.5 rounded-none ${BTN_GOLD_PRIMARY}`}>
                   Entendido, volver al producto
                 </button>
               </div>
@@ -2629,7 +2628,7 @@ export default function App() {
                       alert('Ocurrió un error al procesar el pago.');
                     }
                   }}
-                  className={`w-full py-3.5 px-6 rounded-sm flex items-center justify-center gap-2.5 ${
+                  className={`w-full py-3.5 px-6 rounded-none flex items-center justify-center gap-2.5 ${
                     envioInfo.calculado
                       ? BTN_GOLD_PRIMARY
                       : 'bg-white/10 text-ore-muted border border-white/10 uppercase text-xs tracking-widest font-semibold rounded-sm cursor-not-allowed'
@@ -2645,7 +2644,7 @@ export default function App() {
                     window.open(buildTransferWhatsAppUrl(), '_blank');
                     setCheckoutModalOpen(false);
                   }}
-                  className={`w-full py-3.5 px-6 rounded-sm flex items-center justify-center gap-2 ${BTN_GOLD_OUTLINE}`}
+                  className={`w-full py-3.5 px-6 rounded-none flex items-center justify-center gap-2 ${BTN_GOLD_OUTLINE}`}
                 >
                   <span>Transferencia -15% OFF</span>
                 </button>
