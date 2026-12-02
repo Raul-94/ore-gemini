@@ -3,9 +3,10 @@ import { supabase } from './supabase';
 import { Trash2, CheckCircle } from 'lucide-react';
 
 const CLOSURE_OPTIONS = [
-  'A presión',
   'A rosca',
-  'Catalán',
+  'Abridor',
+  'A presión',
+  'Mariposa',
   'Argolla',
   'Pasante / Gancho',
   'Otro'
@@ -242,7 +243,8 @@ export default function AdminDashboard({
     if (earringMode) {
       setMeasure('');
       const existingClosure = product.closure_type || product.closure || '';
-      if (existingClosure && CLOSURE_OPTIONS.slice(0, -1).includes(existingClosure)) {
+      const standardClosures = CLOSURE_OPTIONS.slice(0, -1);
+      if (existingClosure && standardClosures.includes(existingClosure)) {
         setClosureType(existingClosure);
         setCustomClosure('');
       } else if (existingClosure) {
@@ -730,7 +732,7 @@ export default function AdminDashboard({
                       value={customClosure}
                       onChange={(e) => setCustomClosure(e.target.value)}
                       className="w-full bg-ore-dark border border-white/10 rounded p-2 text-ore-cream text-sm focus:border-ore-gold outline-none"
-                      placeholder="Ej. Clip / Magnético / Abridor"
+                      placeholder="Ej. Clip / Magnético"
                       required
                     />
                   </div>
