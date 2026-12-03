@@ -475,24 +475,19 @@ function ChristmasHeaderGarland({ onGoShop }) {
 }
 
 // ============================================================================
-// IMAGEN PREDETERMINADA DEL LOGO ORE (CUANDO UN PRODUCTO NO TIENE FOTO)
+// IMAGEN PREDETERMINADA DEL LOGO ORE EN SUPABASE
 // ============================================================================
 
-const ORE_DEFAULT_LOGO_DATA_URL = `data:image/svg+xml;utf8,${encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-  <rect width="800" height="800" fill="#141414" />
-  <circle cx="400" cy="380" r="165" fill="none" stroke="#D4AF37" stroke-width="3" opacity="0.85" />
-  <circle cx="400" cy="380" r="151" fill="#1C1C1C" stroke="#D4AF37" stroke-width="1.5" opacity="0.55" />
-  <text x="400" y="395" text-anchor="middle" fill="#E8CC7E" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="bold" letter-spacing="10">ORE</text>
-  <text x="400" y="445" text-anchor="middle" fill="#D4AF37" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="8">JOYERÍA</text>
-  <text x="400" y="610" text-anchor="middle" fill="#9A9486" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="4">IMAGEN ILUSTRATIVA • ORE JOYERÍA</text>
-</svg>
-`)}`;
+const ORE_LOGO_IMAGE_URL =
+  'https://gxjpsfchccljmnpdyegn.supabase.co/storage/v1/object/public/product-images/oreLogo.jpeg';
 
-function OreDefaultLogoImage({ label = 'ORE Joyería', className = 'w-full h-full object-contain p-6' }) {
+function OreDefaultLogoImage({
+  label = 'ORE Joyería',
+  className = 'w-full h-full object-contain p-5'
+}) {
   return (
     <img
-      src={ORE_DEFAULT_LOGO_DATA_URL}
+      src={ORE_LOGO_IMAGE_URL}
       alt={label}
       loading="lazy"
       className={className}
@@ -667,7 +662,7 @@ export default function App() {
       category: 'Anillos',
       material: 'Oro 18k',
       price: 285000,
-      image_url: ORE_DEFAULT_LOGO_DATA_URL,
+      image_url: ORE_LOGO_IMAGE_URL,
       description: '',
       stock: 1,
       featured: true
@@ -678,7 +673,7 @@ export default function App() {
       category: 'Pulseras',
       material: 'Plata con Oro',
       price: 142000,
-      image_url: ORE_DEFAULT_LOGO_DATA_URL,
+      image_url: ORE_LOGO_IMAGE_URL,
       description: '',
       stock: 3,
       featured: true
@@ -811,12 +806,13 @@ export default function App() {
     if (!error && data && data.length > 0) {
       const formatted = data.map((p) => {
         const hasCustomImage = Boolean(p.image_url && String(p.image_url).trim() !== '');
+        const resolvedImage = hasCustomImage ? p.image_url : ORE_LOGO_IMAGE_URL;
         return {
           ...p,
           name: p.title,
           description: p.description || '',
-          image_url: hasCustomImage ? p.image_url : ORE_DEFAULT_LOGO_DATA_URL,
-          image: hasCustomImage ? p.image_url : ORE_DEFAULT_LOGO_DATA_URL,
+          image_url: resolvedImage,
+          image: resolvedImage,
           hasCustomImage,
           category: p.categories?.name || 'Joyas',
           material: p.materials?.name || 'General'
@@ -856,9 +852,12 @@ export default function App() {
 
   const getClosureValue = (item) => item?.closure_type || item?.closure || '';
 
-  const renderProductImage = (product, imgClass = 'w-full h-full object-cover object-center group-hover:scale-105 transition duration-500') => {
+  const renderProductImage = (
+    product,
+    imgClass = 'w-full h-full object-cover object-center group-hover:scale-105 transition duration-500'
+  ) => {
     const src = product?.image || product?.image_url;
-    const isFallbackLogo = !src || src === ORE_DEFAULT_LOGO_DATA_URL || product?.hasCustomImage === false;
+    const isFallbackLogo = !src || src === ORE_LOGO_IMAGE_URL || product?.hasCustomImage === false;
     if (isFallbackLogo) {
       return <OreDefaultLogoImage label={product?.title || product?.name || 'ORE Joyería'} />;
     }
@@ -1588,7 +1587,7 @@ export default function App() {
                         });
 
                         const lastValidProduct = catMatProducts.slice().reverse().find((p) => (p.image && p.image.trim() !== '') || p.image_url);
-                        const matCoverImg = lastValidProduct ? (lastValidProduct.image || lastValidProduct.image_url) : ORE_DEFAULT_LOGO_DATA_URL;
+                        const matCoverImg = lastValidProduct ? (lastValidProduct.image || lastValidProduct.image_url) : ORE_LOGO_IMAGE_URL;
 
                         return (
                           <div
@@ -1600,7 +1599,7 @@ export default function App() {
                               src={matCoverImg}
                               alt={mat.name}
                               loading="lazy"
-                              className={`w-full h-full ${matCoverImg === ORE_DEFAULT_LOGO_DATA_URL ? 'object-contain p-5' : 'object-cover object-center'} group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100`}
+                              className={`w-full h-full ${matCoverImg === ORE_LOGO_IMAGE_URL ? 'object-contain p-5' : 'object-cover object-center'} group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100`}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-ore-dark via-ore-dark/40 to-transparent flex items-end p-4">
                               <h3 className="font-serif text-lg text-ore-cream group-hover:text-ore-gold transition font-bold">{mat.name}</h3>
@@ -1626,7 +1625,7 @@ export default function App() {
                         });
 
                         const lastValidProduct = catProducts.slice().reverse().find((p) => (p.image && p.image.trim() !== '') || p.image_url);
-                        const coverImg = lastValidProduct ? (lastValidProduct.image || lastValidProduct.image_url) : ORE_DEFAULT_LOGO_DATA_URL;
+                        const coverImg = lastValidProduct ? (lastValidProduct.image || lastValidProduct.image_url) : ORE_LOGO_IMAGE_URL;
 
                         return (
                           <div
@@ -1638,7 +1637,7 @@ export default function App() {
                               src={coverImg}
                               alt={cat.name}
                               loading="lazy"
-                              className={`w-full h-full ${coverImg === ORE_DEFAULT_LOGO_DATA_URL ? 'object-contain p-6' : 'object-cover object-center'} group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100`}
+                              className={`w-full h-full ${coverImg === ORE_LOGO_IMAGE_URL ? 'object-contain p-6' : 'object-cover object-center'} group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100`}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-ore-dark via-ore-dark/40 to-transparent flex items-end p-4">
                               <h3 className="font-serif text-xl text-ore-cream group-hover:text-ore-gold transition font-bold">{cat.name}</h3>
@@ -2194,7 +2193,7 @@ export default function App() {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (adminPin === 'Francesca#230426') {
+                    if (adminPin === 'ore2026') {
                       setIsAdminAuthenticated(true);
                       sessionStorage.setItem('ore_admin_auth', 'true');
                     } else {
