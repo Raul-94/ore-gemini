@@ -187,7 +187,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
     <>
       <div
         aria-hidden="false"
-        className="pointer-events-none absolute top-full left-0 right-0 h-14 overflow-visible z-30 select-none"
+        className="pointer-events-none absolute top-full left-0 right-0 h-16 overflow-visible z-30 select-none"
       >
         <style>{`
           @keyframes orePineBulbTwinkle {
@@ -225,6 +225,15 @@ function ChristmasHeaderGarland({ onGoShop }) {
             }
             50% {
               transform: translateY(-2.5px) rotate(-1.5deg);
+            }
+          }
+
+          @keyframes oreGiftTailSwing {
+            0%, 100% {
+              transform: rotate(-7deg);
+            }
+            50% {
+              transform: rotate(7deg);
             }
           }
         `}</style>
@@ -324,17 +333,17 @@ function ChristmasHeaderGarland({ onGoShop }) {
           onMouseEnter={() => setSleighHovered(true)}
           onMouseLeave={() => setSleighHovered(false)}
           onClick={() => setSleighModalOpen(true)}
-          title="Felices Fiestas • ORE"
+          title="Tocá el regalo del trineo • ORE Joyería"
         >
           {sleighHovered && !sleighModalOpen && (
-            <div className="mb-1 px-2.5 py-0.5 rounded-full bg-ore-card/95 border border-ore-gold/70 text-[10px] font-semibold tracking-wider text-ore-gold whitespace-nowrap shadow-lg text-center">
-              ✦ Felices Fiestas • ORE ✦
+            <div className="mb-1 px-2.5 py-0.5 rounded-full bg-ore-card/95 border border-ore-gold/70 text-[11px] font-semibold tracking-wider text-ore-gold whitespace-nowrap shadow-lg text-center">
+              ✦ Tocá el regalo para ver tu sorpresa ✦
             </div>
           )}
 
           <div
             style={{ animation: 'oreSleighBob 2.2s ease-in-out infinite' }}
-            className="flex items-center"
+            className="relative inline-block"
           >
             <svg
               viewBox="0 0 156 36"
@@ -399,6 +408,29 @@ function ChristmasHeaderGarland({ onGoShop }) {
                 </g>
               </g>
             </svg>
+
+            <div
+              style={{ animation: 'oreGiftTailSwing 2.3s ease-in-out infinite' }}
+              className="absolute top-[29px] right-[1px] flex flex-col items-center origin-top"
+            >
+              <span className="w-[1px] h-2 bg-amber-200/90" />
+              <svg
+                viewBox="0 0 28 30"
+                className="w-6 h-6 drop-shadow-[0_0_8px_rgba(212,175,55,0.85)] group-hover:scale-110 transition-transform"
+              >
+                <path
+                  d="M14,7 C11,2 7,3 8,6.5 C9,8.5 12,8 14,7 Z M14,7 C17,2 21,3 20,6.5 C19,8.5 16,8 14,7 Z"
+                  fill="#FDE68A"
+                  stroke="#B78E38"
+                  strokeWidth="0.9"
+                />
+                <circle cx="14" cy="7.2" r="1.7" fill="#E8CC7E" stroke="#9E7524" strokeWidth="0.8" />
+                <rect x="4" y="8.5" width="20" height="4" rx="1" fill="#DC2626" stroke="#FDE68A" strokeWidth="0.9" />
+                <rect x="5.5" y="12.5" width="17" height="15" rx="1.2" fill="#B91C1C" stroke="#FDE68A" strokeWidth="0.9" />
+                <rect x="12.5" y="8.5" width="3" height="19" fill="#E8CC7E" />
+                <rect x="5.5" y="18.5" width="17" height="2.4" fill="#E8CC7E" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -409,24 +441,15 @@ function ChristmasHeaderGarland({ onGoShop }) {
           onClick={() => setSleighModalOpen(false)}
         >
           <div
-            className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/60 rounded-2xl p-6 sm:p-8 shadow-2xl text-center space-y-5 relative"
+            className="w-full max-w-md my-auto bg-ore-card border border-ore-gold/60 rounded-2xl p-6 sm:p-7 shadow-2xl text-center space-y-5 relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={() => setSleighModalOpen(false)}
-              aria-label="Cerrar mensaje navideño"
-              className="absolute top-4 right-4 text-ore-muted hover:text-ore-gold p-1 transition cursor-pointer"
-            >
-              <X size={20} />
-            </button>
-
             <div className="w-14 h-14 rounded-full bg-ore-gold/15 border border-ore-gold/50 flex items-center justify-center mx-auto text-ore-gold shadow-lg">
               <Gift size={26} />
             </div>
 
             <div className="space-y-2">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-ore-gold font-semibold">
+              <span className="text-xs uppercase tracking-[0.22em] text-ore-gold font-semibold">
                 ✦ Felices Fiestas • ORE Joyería ✦
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-ore-cream leading-snug">
@@ -441,12 +464,12 @@ function ChristmasHeaderGarland({ onGoShop }) {
                   Aros de Plata 925 DE REGALO!!
                 </strong>
               </p>
-              <p className="text-[11px] text-ore-muted">
+              <p className="text-xs text-ore-muted">
                 Válido en tu primera compra • Stock sujeto a disponibilidad.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="flex flex-col items-center gap-3 pt-1">
               {onGoShop && (
                 <button
                   type="button"
@@ -454,15 +477,15 @@ function ChristmasHeaderGarland({ onGoShop }) {
                     setSleighModalOpen(false);
                     onGoShop();
                   }}
-                  className={`flex-1 py-3.5 px-5 ${BTN_GOLD_PRIMARY}`}
+                  className={`w-full py-3.5 px-6 ${BTN_GOLD_PRIMARY}`}
                 >
-                  Explorar la tienda
+                  Ir a la tienda
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => setSleighModalOpen(false)}
-                className={`flex-1 py-3.5 px-5 ${BTN_GOLD_OUTLINE}`}
+                className="text-xs text-neutral-400 hover:text-neutral-200 transition py-1 cursor-pointer bg-transparent border-0"
               >
                 Cerrar
               </button>
@@ -479,11 +502,11 @@ function ChristmasHeaderGarland({ onGoShop }) {
 // ============================================================================
 
 const ORE_LOGO_IMAGE_URL =
-  'https://gxjpsfchccljmnpdyegn.supabase.co/storage/v1/object/public/product-images/oreLogo.jpeg';
+  'https://gxjpsfchccljmnpdyegn.supabase.co/storage/v1/object/public/product-images/OreLogo.jpg';
 
 function OreDefaultLogoImage({
   label = 'ORE Joyería',
-  className = 'w-full h-full object-contain p-5'
+  className = 'w-full h-full object-cover object-center'
 }) {
   return (
     <img
@@ -502,12 +525,11 @@ const HERO_CEL_IMAGE =
 const MP_ISOTIPO_URL =
   'https://gxjpsfchccljmnpdyegn.supabase.co/storage/v1/object/public/product-images/mp-isotipo.svg';
 
-// Brillo champagne luminoso hacia el centro y más cálido/apagado hacia los costados (Opción A) + tipografía serif elegante (Opción B)
 const BTN_GOLD_PRIMARY =
-  'font-serif bg-[linear-gradient(90deg,#B78E38_0%,#D6B25E_24%,#E8CC7E_50%,#D6B25E_76%,#B78E38_100%)] hover:brightness-105 text-[#141414] font-semibold tracking-[0.22em] uppercase text-xs transition shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_rgba(0,0,0,0.45)] cursor-pointer';
+  'font-serif bg-[linear-gradient(90deg,#B78E38_0%,#D6B25E_24%,#E8CC7E_50%,#D6B25E_76%,#B78E38_100%)] hover:brightness-105 text-[#141414] font-bold tracking-[0.16em] uppercase text-xs transition shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_rgba(0,0,0,0.45)] cursor-pointer';
 
 const BTN_GOLD_OUTLINE =
-  'font-serif bg-black/45 hover:bg-black/65 text-[#E3C474] border border-[#D4B05A]/80 hover:border-[#E8CC7E] font-medium tracking-[0.22em] uppercase text-xs transition cursor-pointer';
+  'font-serif bg-black/45 hover:bg-black/65 text-[#E3C474] border border-[#D4B05A]/80 hover:border-[#E8CC7E] font-semibold tracking-[0.16em] uppercase text-xs transition cursor-pointer';
 
 const VIEW_TO_HASH = {
   home: '#/',
@@ -541,6 +563,7 @@ export default function App() {
   const [addedToast, setAddedToast] = useState(null);
   const toastTimeoutRef = useRef(null);
   const pendingProductSlugRef = useRef(null);
+  const cartItemsEndRef = useRef(null);
 
   const [adminPin, setAdminPin] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -550,6 +573,8 @@ export default function App() {
 
   const [checkoutModalOpen, setCheckoutModalOpen] = useState(false);
   const [sizeModalOpen, setSizeModalOpen] = useState(false);
+  const [postalError, setPostalError] = useState('');
+  const [mpLoading, setMpLoading] = useState(false);
 
   const [postalCode, setPostalCode] = useState('');
   const [deliveryType, setDeliveryType] = useState('domicilio');
@@ -561,7 +586,7 @@ export default function App() {
     if (cpClean.length < 4 || !cpNum) {
       return {
         costo: 0,
-        zona: 'Ingresá tu Código Postal para calcular',
+        zona: 'Ingresá tu Código Postal para calcular el envío',
         calculado: false,
         esMendoza: false
       };
@@ -651,40 +676,10 @@ export default function App() {
 
   const [categories, setCategories] = useState([]);
   const [materials, setMaterials] = useState([]);
+  const [products, setProducts] = useState([]);
 
   const sortByPriceAsc = (list) =>
     [...list].sort((a, b) => Number(a?.price ?? 0) - Number(b?.price ?? 0));
-
-  const sampleProducts = sortByPriceAsc([
-    {
-      id: 1,
-      title: 'Anillo Solitario Clásico',
-      category: 'Anillos',
-      material: 'Oro 18k',
-      price: 285000,
-      image_url: ORE_LOGO_IMAGE_URL,
-      description: '',
-      stock: 1,
-      featured: true
-    },
-    {
-      id: 2,
-      title: 'Pulsera Eslabón Cartier',
-      category: 'Pulseras',
-      material: 'Plata con Oro',
-      price: 142000,
-      image_url: ORE_LOGO_IMAGE_URL,
-      description: '',
-      stock: 3,
-      featured: true
-    }
-  ]).map((p) => ({
-    ...p,
-    name: p.title,
-    image: p.image_url
-  }));
-
-  const [products, setProducts] = useState(sampleProducts);
 
   const findProductBySlug = (slugOrId, productList) => {
     if (!slugOrId) return null;
@@ -778,7 +773,7 @@ export default function App() {
     if (!window.location.hash && window.location.pathname === '/') {
       window.history.replaceState(null, '', '#/');
     }
-    syncStateWithUrl(sampleProducts);
+    syncStateWithUrl(products);
 
     const handleRouteChange = () => {
       syncStateWithUrl(products);
@@ -803,7 +798,7 @@ export default function App() {
       .select('*, categories(name), materials(name)')
       .order('id', { ascending: false });
 
-    if (!error && data && data.length > 0) {
+    if (!error && data) {
       const formatted = data.map((p) => {
         const hasCustomImage = Boolean(p.image_url && String(p.image_url).trim() !== '');
         const resolvedImage = hasCustomImage ? p.image_url : ORE_LOGO_IMAGE_URL;
@@ -835,7 +830,6 @@ export default function App() {
   const [filterCategory, setFilterCategory] = useState('Todos');
   const [filterMaterial, setFilterMaterial] = useState('Todos');
 
-  // Categorías separadas: "Aros" y "Abridores" (ambas usan tipo de cierre en lugar de medida/talle)
   const isEarringOrAbbridorItem = (item) => {
     const cat = (item?.category || item?.categories?.name || '')
       .toLowerCase()
@@ -851,6 +845,35 @@ export default function App() {
   };
 
   const getClosureValue = (item) => item?.closure_type || item?.closure || '';
+
+  const matchesCategory = (product, catName, catId) =>
+    (product.category && product.category.toLowerCase().trim() === catName.toLowerCase().trim()) ||
+    (catId && product.category_id === catId);
+
+  const matchesMaterial = (product, matName, matId) =>
+    (product.material && product.material.toLowerCase().trim() === matName.toLowerCase().trim()) ||
+    (matId && product.material_id === matId);
+
+  const visibleCategories = categories.filter((cat) =>
+    availableProducts.some((p) => matchesCategory(p, cat.name, cat.id))
+  );
+
+  const getVisibleMaterialsForCategory = (catName) => {
+    const selectedCatId = categories.find((c) => c.name === catName)?.id;
+    return materials.filter((mat) =>
+      availableProducts.some(
+        (p) => matchesCategory(p, catName, selectedCatId) && matchesMaterial(p, mat.name, mat.id)
+      )
+    );
+  };
+
+  const getCoverImage = (list, fallback = ORE_LOGO_IMAGE_URL) => {
+    const lastValidProduct = list
+      .slice()
+      .reverse()
+      .find((p) => (p.image && p.image.trim() !== '') || p.image_url);
+    return lastValidProduct ? (lastValidProduct.image || lastValidProduct.image_url) : fallback;
+  };
 
   const renderProductImage = (
     product,
@@ -870,6 +893,18 @@ export default function App() {
       />
     );
   };
+
+  const renderProtectedPurchaseNotice = () => (
+    <div className="pt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-ore-cream/90">
+      <span className="font-serif uppercase tracking-[0.14em] text-ore-gold font-bold">
+        Compra protegida
+      </span>
+      <span className="text-ore-gold/80" aria-hidden="true">•</span>
+      <span className="text-ore-cream/85 font-medium">Pago encriptado</span>
+      <span className="text-ore-gold/80" aria-hidden="true">•</span>
+      <span className="text-ore-cream/85 font-medium">Envío asegurado</span>
+    </div>
+  );
 
   const openStepCatalog = () => {
     setFilterCategory('Todos');
@@ -984,6 +1019,10 @@ export default function App() {
 
     setCart(nextCart);
 
+    requestAnimationFrame(() => {
+      cartItemsEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
     if (options.openCart) {
       setCartOpen(true);
     } else if (options.showToast !== false) {
@@ -1054,7 +1093,7 @@ export default function App() {
 
     return (
       <span
-        className={`absolute ${large ? 'top-4 right-4 px-3 py-1' : 'top-3 right-3 px-2 py-0.5'} z-10 bg-ore-gold text-ore-dark ${large ? 'text-[10px]' : 'text-[9px]'} font-bold uppercase tracking-[0.2em] rounded shadow-md select-none`}
+        className={`absolute ${large ? 'top-4 right-4 px-3 py-1' : 'top-3 right-3 px-2.5 py-0.5'} z-10 bg-ore-gold text-ore-dark ${large ? 'text-xs' : 'text-[10px]'} font-bold uppercase tracking-[0.2em] rounded shadow-md select-none`}
       >
         Última unidad
       </span>
@@ -1085,6 +1124,39 @@ export default function App() {
     pushHashRoute(VIEW_TO_HASH[viewId] || '#/');
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleMercadoPagoDirectPay = async (cpClean, hasValidPostalCode, costoEnvioActual, envioInfo) => {
+    if (!hasValidPostalCode) {
+      setPostalError('Indicá tu código postal (mínimo 4 dígitos) para calcular el envío y continuar.');
+      return;
+    }
+
+    setPostalError('');
+    setMpLoading(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('quick-responder', {
+        body: {
+          items: cart,
+          shippingCost: costoEnvioActual,
+          shippingLabel: envioInfo.zona,
+          postalCode: cpClean,
+          deliveryType
+        }
+      });
+
+      if (error || !data?.init_point) {
+        throw new Error(error?.message || 'No se pudo generar el link de pago de Mercado Pago.');
+      }
+
+      window.location.href = data.init_point;
+    } catch (err) {
+      console.error('Error Mercado Pago:', err);
+      setPostalError('No se pudo abrir Mercado Pago. Intentá nuevamente o aboná por transferencia.');
+    } finally {
+      setMpLoading(false);
+    }
   };
 
   const hasFreeShippingBar = cartCount > 0 && !cartOpen && !checkoutModalOpen && !sizeModalOpen;
@@ -1121,7 +1193,7 @@ export default function App() {
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-xl tracking-widest text-ore-cream font-semibold">ORE</span>
-              <span className="text-[9px] uppercase tracking-[0.25em] text-ore-gold">Joyería</span>
+              <span className="text-[10px] uppercase tracking-[0.25em] text-ore-gold">Joyería</span>
             </div>
           </div>
 
@@ -1137,7 +1209,7 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => navigateToView(item.id)}
-                  className={`relative py-2 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors duration-300 cursor-pointer group ${
+                  className={`relative py-2 text-xs uppercase tracking-[0.2em] font-semibold transition-colors duration-300 cursor-pointer group ${
                     isActive
                       ? 'text-ore-gold'
                       : 'text-ore-cream/85 hover:text-ore-gold-light'
@@ -1156,7 +1228,7 @@ export default function App() {
             {isAdminAuthenticated && (
               <button
                 onClick={() => navigateToView('admin')}
-                className="bg-ore-gold/20 text-ore-gold border border-ore-gold/40 px-3 py-1 rounded text-[11px] uppercase tracking-widest hover:bg-ore-gold/30 transition cursor-pointer"
+                className="bg-ore-gold/20 text-ore-gold border border-ore-gold/40 px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-widest hover:bg-ore-gold/30 transition cursor-pointer"
               >
                 Panel Admin
               </button>
@@ -1169,7 +1241,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram de ORE Joyería"
-              className="relative py-2 text-[11px] uppercase tracking-[0.22em] font-medium text-ore-cream/85 hover:text-ore-gold transition-colors duration-300 cursor-pointer group flex items-center gap-2"
+              className="relative py-2 text-xs uppercase tracking-[0.2em] font-semibold text-ore-cream/85 hover:text-ore-gold transition-colors duration-300 cursor-pointer group flex items-center gap-2"
             >
               <svg
                 className="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110"
@@ -1190,13 +1262,13 @@ export default function App() {
 
             <button
               onClick={() => setCartOpen(true)}
-              className="relative py-2 text-[11px] uppercase tracking-[0.22em] font-medium text-ore-cream/85 hover:text-ore-gold transition-colors duration-300 cursor-pointer group flex items-center gap-2"
+              className="relative py-2 text-xs uppercase tracking-[0.2em] font-semibold text-ore-cream/85 hover:text-ore-gold transition-colors duration-300 cursor-pointer group flex items-center gap-2"
               aria-label="Ver carrito"
             >
               <div className="relative">
                 <ShoppingBag size={20} className="transition-transform duration-300 group-hover:scale-110" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 bg-ore-gold text-ore-dark text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow">
+                  <span className="absolute -top-1.5 -right-2 bg-ore-gold text-ore-dark text-[11px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow">
                     {cartCount}
                   </span>
                 )}
@@ -1207,7 +1279,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* [NAVIDAD - 4 ACTIVACION] GUIRNALDA FRONDOSA, ESFERAS, CASCABELES Y TRINEO */}
+        {/* [NAVIDAD - 4 ACTIVACION] GUIRNALDA FRONDOSA, ESFERAS, CASCABELES, TRINEO Y REGALO */}
         <ChristmasHeaderGarland onGoShop={openStepCatalog} />
 
         {/* MENÚ MÓVIL DESPLEGABLE */}
@@ -1225,7 +1297,7 @@ export default function App() {
                   key={item.id}
                   onClick={() => navigateToView(item.id)}
                   className={`block w-full text-left py-2.5 text-xs uppercase tracking-[0.2em] border-b border-white/5 last:border-b-0 transition-colors cursor-pointer ${
-                    isActive ? 'text-ore-gold font-semibold' : 'text-ore-cream hover:text-ore-gold'
+                    isActive ? 'text-ore-gold font-bold' : 'text-ore-cream font-semibold hover:text-ore-gold'
                   }`}
                 >
                   {item.label}
@@ -1236,7 +1308,7 @@ export default function App() {
             {isAdminAuthenticated && (
               <button
                 onClick={() => navigateToView('admin')}
-                className="block w-full text-left py-2.5 text-xs uppercase tracking-[0.2em] text-ore-gold font-semibold cursor-pointer"
+                className="block w-full text-left py-2.5 text-xs uppercase tracking-[0.2em] text-ore-gold font-bold cursor-pointer"
               >
                 Panel Admin
               </button>
@@ -1259,24 +1331,24 @@ export default function App() {
       {hasFreeShippingBar && (
         <div className="fixed bottom-4 right-4 z-40 w-[calc(100%-2rem)] max-w-xs bg-ore-dark/75 backdrop-blur-md border border-ore-gold/45 text-ore-cream px-3.5 py-2.5 rounded-xl shadow-lg space-y-1.5 text-left pointer-events-auto">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[9px] uppercase tracking-[0.18em] text-ore-gold font-bold">
+            <span className="text-[10px] uppercase tracking-[0.16em] text-ore-gold font-bold">
               Envío Gran Mendoza
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setCartOpen(true)}
-                className="text-[9px] uppercase tracking-wider text-ore-cream/85 hover:text-ore-gold underline cursor-pointer"
+                className="text-[10px] uppercase tracking-wider text-ore-cream/85 hover:text-ore-gold underline cursor-pointer"
               >
                 Carrito ({cartCount})
               </button>
-              <span className="text-[9px] font-mono text-ore-gold font-bold">
+              <span className="text-[10px] font-mono text-ore-gold font-bold">
                 {shippingPct}%
               </span>
             </div>
           </div>
 
-          <p className="text-[11px] text-ore-cream/95 leading-snug">
+          <p className="text-xs text-ore-cream/95 leading-snug">
             {cartTotal >= freeShippingGoal ? (
               <span className="text-emerald-300 font-semibold">¡Envío gratis desbloqueado en Gran Mendoza!</span>
             ) : (
@@ -1318,7 +1390,7 @@ export default function App() {
               </div>
 
               <div className="relative z-10 w-full max-w-xl space-y-5 md:space-y-6 mt-44 md:mt-0">
-                <span className="text-ore-gold uppercase tracking-[0.3em] text-xs font-semibold block">
+                <span className="text-ore-gold uppercase tracking-[0.28em] text-xs font-semibold block">
                   Tu Joyería Online de Confianza
                 </span>
                 <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-wide leading-tight">
@@ -1327,16 +1399,16 @@ export default function App() {
                 <p className="text-ore-cream/85 text-sm sm:text-base max-w-xl font-light leading-relaxed">
                   Diseños exclusivos en Plata, Plata con Oro y Oro 18k creados para perdurar en el tiempo.
                 </p>
-                <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3.5 max-w-md mx-auto md:mx-0">
                   <button
                     onClick={openStepCatalog}
-                    className={`${BTN_GOLD_PRIMARY} px-8 py-3.5 rounded-none`}
+                    className={`w-full sm:w-auto sm:flex-1 ${BTN_GOLD_PRIMARY} px-6 py-3.5 rounded-none whitespace-nowrap`}
                   >
                     Ver Catalogo
                   </button>
                   <button
                     onClick={() => navigateToView('gold')}
-                    className={`${BTN_GOLD_OUTLINE} px-8 py-3.5 rounded-none`}
+                    className={`w-full sm:w-auto sm:flex-1 ${BTN_GOLD_OUTLINE} px-6 py-3.5 rounded-none whitespace-nowrap`}
                   >
                     Vender mi oro
                   </button>
@@ -1351,7 +1423,7 @@ export default function App() {
                     <span className="text-ore-gold text-xs uppercase tracking-[0.2em] font-semibold">Nuestra Selección</span>
                     <h2 className="font-serif text-3xl mt-1">Piezas Recientes</h2>
                   </div>
-                  <button onClick={openFullCollection} className="text-xs uppercase tracking-widest text-ore-gold hover:underline flex items-center gap-1 cursor-pointer">
+                  <button onClick={openFullCollection} className="text-xs font-semibold uppercase tracking-widest text-ore-gold hover:underline flex items-center gap-1 cursor-pointer">
                     Explorar Colección <ArrowRight size={14} />
                   </button>
                 </div>
@@ -1368,12 +1440,12 @@ export default function App() {
 
                         {renderLastUnitBadge(product)}
                         {Number(product.stock) !== 1 && isProductNew(product) && (
-                          <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[9px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 rounded shadow-md">
+                          <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded shadow-md">
                             Nuevo
                           </span>
                         )}
 
-                        <span className="absolute top-3 left-3 bg-ore-dark/80 backdrop-blur text-ore-gold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded">
+                        <span className="absolute top-3 left-3 bg-ore-dark/80 backdrop-blur text-ore-gold text-[11px] uppercase tracking-wider px-2.5 py-1 rounded">
                           {product.material}
                         </span>
                       </div>
@@ -1402,9 +1474,8 @@ export default function App() {
               const filteredCollection = sortByPriceAsc(
                 availableProducts.filter((p) => {
                   if (collectionCategory === 'Todos') return true;
-                  const matchesName = p.category && p.category.toLowerCase().trim() === collectionCategory.toLowerCase().trim();
-                  const matchesId = categories.find((c) => c.name === collectionCategory)?.id === p.category_id;
-                  return matchesName || matchesId;
+                  const catId = categories.find((c) => c.name === collectionCategory)?.id;
+                  return matchesCategory(p, collectionCategory, catId);
                 })
               );
 
@@ -1412,7 +1483,7 @@ export default function App() {
                 <div className="space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-ore-card p-5 rounded-lg border border-ore-gold/30">
                     <div>
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-ore-gold font-semibold">
+                      <span className="text-[11px] uppercase tracking-[0.2em] text-ore-gold font-semibold">
                         Colección Completa • Ordenado por menor precio
                       </span>
                       <h2 className="font-serif text-2xl sm:text-3xl text-ore-cream mt-0.5">
@@ -1420,7 +1491,7 @@ export default function App() {
                       </h2>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                       <select
                         aria-label="Filtrar por categoría"
                         value={collectionCategory}
@@ -1428,7 +1499,7 @@ export default function App() {
                         className="bg-ore-dark border border-ore-gold/40 rounded px-3.5 py-2.5 text-xs uppercase tracking-wider text-ore-cream focus:outline-none focus:border-ore-gold cursor-pointer"
                       >
                         <option value="Todos">Todas las categorías</option>
-                        {categories.map((cat) => (
+                        {visibleCategories.map((cat) => (
                           <option key={cat.id} value={cat.name}>{cat.name}</option>
                         ))}
                       </select>
@@ -1436,7 +1507,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={openStepCatalog}
-                        className={`${BTN_GOLD_OUTLINE} px-3.5 py-2.5 rounded-none`}
+                        className={`${BTN_GOLD_OUTLINE} px-4 py-3 rounded-none`}
                       >
                         Ver por Categoría y Material
                       </button>
@@ -1465,7 +1536,7 @@ export default function App() {
                           <div className="h-64 overflow-hidden relative bg-ore-dark flex items-center justify-center">
                             {renderLastUnitBadge(p)}
                             {Number(p.stock) !== 1 && isProductNew(p) && (
-                              <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[9px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 rounded shadow-md">
+                              <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded shadow-md">
                                 Nuevo
                               </span>
                             )}
@@ -1474,7 +1545,7 @@ export default function App() {
                           </div>
 
                           <div className="p-5 space-y-2">
-                            <p className="text-[10px] text-ore-muted uppercase tracking-wider">
+                            <p className="text-[11px] text-ore-muted uppercase tracking-wider">
                               {p.category} {p.material ? `• ${p.material}` : ''}
                             </p>
                             <h4 className="font-serif text-lg text-ore-cream group-hover:text-ore-gold transition">
@@ -1497,97 +1568,92 @@ export default function App() {
               );
             })() : (
               <>
-                {filterCategory !== 'Todos' && filterMaterial !== 'Todos' ? (
-                  <div className="space-y-6">
-                    <div className="flex justify-between items-center bg-ore-card p-4 rounded-lg border border-ore-gold/30">
-                      <div>
-                        <span className="text-[10px] uppercase tracking-widest text-ore-muted">Filtro aplicado:</span>
-                        <h3 className="font-serif text-2xl text-ore-gold">
-                          {filterCategory} <span className="text-ore-cream text-lg">en</span> {filterMaterial}
-                        </h3>
+                {filterCategory !== 'Todos' && filterMaterial !== 'Todos' ? (() => {
+                  const selectedCatId = categories.find((c) => c.name === filterCategory)?.id;
+                  const selectedMatId = materials.find((m) => m.name === filterMaterial)?.id;
+                  const filteredProducts = sortByPriceAsc(
+                    availableProducts.filter(
+                      (p) => matchesCategory(p, filterCategory, selectedCatId) && matchesMaterial(p, filterMaterial, selectedMatId)
+                    )
+                  );
+
+                  return (
+                    <div className="space-y-6">
+                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-ore-card p-4 rounded-lg border border-ore-gold/30">
+                        <div>
+                          <span className="text-[11px] uppercase tracking-widest text-ore-muted">Filtro aplicado:</span>
+                          <h3 className="font-serif text-2xl text-ore-gold">
+                            {filterCategory} <span className="text-ore-cream text-lg">en</span> {filterMaterial}
+                          </h3>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-2.5">
+                          <button
+                            onClick={() => setFilterMaterial('Todos')}
+                            className={`${BTN_GOLD_OUTLINE} px-4 py-2.5 rounded-none`}
+                          >
+                            Cambiar Material
+                          </button>
+                          <button
+                            onClick={() => { setFilterCategory('Todos'); setFilterMaterial('Todos'); }}
+                            className={`${BTN_GOLD_PRIMARY} px-4 py-2.5 rounded-none`}
+                          >
+                            Ver todas las Categorías
+                          </button>
+                        </div>
                       </div>
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() => setFilterMaterial('Todos')}
-                          className={`${BTN_GOLD_OUTLINE} px-3 py-2 rounded-none`}
-                        >
-                          Cambiar Material
-                        </button>
-                        <button
-                          onClick={() => { setFilterCategory('Todos'); setFilterMaterial('Todos'); }}
-                          className={`${BTN_GOLD_PRIMARY} px-3 py-2 rounded-none`}
-                        >
-                          Ver todas las Categorías
-                        </button>
-                      </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                      {sortByPriceAsc(
-                        availableProducts
-                          .filter((p) => {
-                            const matchesCategoryName = p.category && p.category.toLowerCase().trim() === filterCategory.toLowerCase().trim();
-                            const matchesCategoryId = categories.find((c) => c.name === filterCategory)?.id === p.category_id;
-                            return matchesCategoryName || matchesCategoryId;
-                          })
-                          .filter((p) => {
-                            const matchesMaterialName = p.material && p.material.toLowerCase().trim() === filterMaterial.toLowerCase().trim();
-                            const matchesMaterialId = materials.find((m) => m.name === filterMaterial)?.id === p.material_id;
-                            return matchesMaterialName || matchesMaterialId;
-                          })
-                      ).map((p) => (
-                        <div
-                          key={p.id}
-                          onClick={() => openProductDetail(p)}
-                          className="bg-ore-card border border-white/5 rounded-lg overflow-hidden shadow-lg hover:border-ore-gold transition group cursor-pointer"
-                        >
-                          <div className="h-64 overflow-hidden relative bg-ore-dark flex items-center justify-center">
-                            {renderLastUnitBadge(p)}
-                            {Number(p.stock) !== 1 && isProductNew(p) && (
-                              <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[9px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 rounded shadow-md">
-                                Nuevo
-                              </span>
-                            )}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                        {filteredProducts.map((p) => (
+                          <div
+                            key={p.id}
+                            onClick={() => openProductDetail(p)}
+                            className="bg-ore-card border border-white/5 rounded-lg overflow-hidden shadow-lg hover:border-ore-gold transition group cursor-pointer"
+                          >
+                            <div className="h-64 overflow-hidden relative bg-ore-dark flex items-center justify-center">
+                              {renderLastUnitBadge(p)}
+                              {Number(p.stock) !== 1 && isProductNew(p) && (
+                                <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded shadow-md">
+                                  Nuevo
+                                </span>
+                              )}
 
-                            {renderProductImage(p)}
-                          </div>
+                              {renderProductImage(p)}
+                            </div>
 
-                          <div className="p-5 space-y-2">
-                            <h4 className="font-serif text-lg text-ore-cream group-hover:text-ore-gold transition">{p.title || p.name}</h4>
-                            <div className="flex justify-between items-center pt-2">
-                              <span className="text-ore-gold font-bold text-lg">${Number(p.price || 0).toLocaleString('es-AR')}</span>
-                              <span className="text-xs uppercase tracking-widest text-ore-muted underline">Ver detalle</span>
+                            <div className="p-5 space-y-2">
+                              <h4 className="font-serif text-lg text-ore-cream group-hover:text-ore-gold transition">{p.title || p.name}</h4>
+                              <div className="flex justify-between items-center pt-2">
+                                <span className="text-ore-gold font-bold text-lg">${Number(p.price || 0).toLocaleString('es-AR')}</span>
+                                <span className="text-xs uppercase tracking-widest text-ore-muted underline">Ver detalle</span>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ) : filterCategory !== 'Todos' ? (
+                  );
+                })() : filterCategory !== 'Todos' ? (
                   <div className="space-y-6">
-                    <div className="flex justify-between items-center bg-ore-card p-4 rounded-lg border border-white/10">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-ore-card p-4 rounded-lg border border-white/10">
                       <div>
-                        <span className="text-[10px] uppercase tracking-widest text-ore-gold font-semibold">Paso 2 de 2</span>
+                        <span className="text-[11px] uppercase tracking-widest text-ore-gold font-semibold">Paso 2 de 2</span>
                         <h2 className="font-serif text-2xl text-ore-cream">Selecciona un Material para <span className="text-ore-gold">{filterCategory}</span></h2>
                       </div>
                       <button
                         onClick={() => setFilterCategory('Todos')}
-                        className={`${BTN_GOLD_OUTLINE} px-4 py-2 rounded-none`}
+                        className={`${BTN_GOLD_OUTLINE} px-4 py-2.5 rounded-none`}
                       >
                         Volver a Categorías
                       </button>
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                      {materials && materials.map((mat) => {
-                        const catMatProducts = availableProducts.filter((p) => {
-                          const matchesCat = (p.category && p.category.toLowerCase().trim() === filterCategory.toLowerCase().trim()) || (categories.find((c) => c.name === filterCategory)?.id === p.category_id);
-                          const matchesMat = (p.material && p.material.toLowerCase().trim() === mat.name.toLowerCase().trim()) || (mat.id === p.material_id);
-                          return matchesCat && matchesMat;
-                        });
-
-                        const lastValidProduct = catMatProducts.slice().reverse().find((p) => (p.image && p.image.trim() !== '') || p.image_url);
-                        const matCoverImg = lastValidProduct ? (lastValidProduct.image || lastValidProduct.image_url) : ORE_LOGO_IMAGE_URL;
+                      {getVisibleMaterialsForCategory(filterCategory).map((mat) => {
+                        const selectedCatId = categories.find((c) => c.name === filterCategory)?.id;
+                        const catMatProducts = availableProducts.filter(
+                          (p) => matchesCategory(p, filterCategory, selectedCatId) && matchesMaterial(p, mat.name, mat.id)
+                        );
+                        const matCoverImg = getCoverImage(catMatProducts);
 
                         return (
                           <div
@@ -1599,7 +1665,7 @@ export default function App() {
                               src={matCoverImg}
                               alt={mat.name}
                               loading="lazy"
-                              className={`w-full h-full ${matCoverImg === ORE_LOGO_IMAGE_URL ? 'object-contain p-5' : 'object-cover object-center'} group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100`}
+                              className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-ore-dark via-ore-dark/40 to-transparent flex items-end p-4">
                               <h3 className="font-serif text-lg text-ore-cream group-hover:text-ore-gold transition font-bold">{mat.name}</h3>
@@ -1612,20 +1678,14 @@ export default function App() {
                 ) : (
                   <div className="space-y-6">
                     <div className="border-b border-white/10 pb-4 text-center">
-                      <span className="text-[10px] uppercase tracking-widest text-ore-gold font-semibold">Paso 1 de 2</span>
+                      <span className="text-[11px] uppercase tracking-widest text-ore-gold font-semibold">Paso 1 de 2</span>
                       <h2 className="font-serif text-3xl text-ore-cream mt-1">Selecciona una Categoría</h2>
                     </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                      {categories && categories.map((cat) => {
-                        const catProducts = availableProducts.filter((p) => {
-                          const matchesName = p.category && p.category.toLowerCase().trim() === cat.name.toLowerCase().trim();
-                          const matchesId = p.category_id === cat.id;
-                          return matchesName || matchesId;
-                        });
-
-                        const lastValidProduct = catProducts.slice().reverse().find((p) => (p.image && p.image.trim() !== '') || p.image_url);
-                        const coverImg = lastValidProduct ? (lastValidProduct.image || lastValidProduct.image_url) : ORE_LOGO_IMAGE_URL;
+                      {visibleCategories.map((cat) => {
+                        const catProducts = availableProducts.filter((p) => matchesCategory(p, cat.name, cat.id));
+                        const coverImg = getCoverImage(catProducts);
 
                         return (
                           <div
@@ -1637,7 +1697,7 @@ export default function App() {
                               src={coverImg}
                               alt={cat.name}
                               loading="lazy"
-                              className={`w-full h-full ${coverImg === ORE_LOGO_IMAGE_URL ? 'object-contain p-6' : 'object-cover object-center'} group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100`}
+                              className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500 opacity-85 group-hover:opacity-100"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-ore-dark via-ore-dark/40 to-transparent flex items-end p-4">
                               <h3 className="font-serif text-xl text-ore-cream group-hover:text-ore-gold transition font-bold">{cat.name}</h3>
@@ -1660,7 +1720,7 @@ export default function App() {
 
           return (
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-              <button onClick={openStepCatalog} className="text-xs uppercase tracking-widest text-ore-gold mb-8 flex items-center gap-2 hover:underline cursor-pointer">
+              <button onClick={openStepCatalog} className="text-xs font-semibold uppercase tracking-widest text-ore-gold mb-8 flex items-center gap-2 hover:underline cursor-pointer">
                 Volver al catálogo
               </button>
 
@@ -1686,7 +1746,7 @@ export default function App() {
                           ${Number(selectedProduct.price).toLocaleString('es-AR')}
                         </span>
                         <span className="text-xs text-ore-muted uppercase tracking-wider">
-                          (Precio Regular)
+                          (Valor Real)
                         </span>
                       </div>
 
@@ -1732,7 +1792,7 @@ export default function App() {
                     </div>
 
                     {productDescription && (
-                      <p className="text-ore-muted mt-3 leading-relaxed">
+                      <p className="text-ore-muted mt-3 leading-relaxed text-sm">
                         {productDescription}
                       </p>
                     )}
@@ -1771,7 +1831,7 @@ export default function App() {
                               {getSizeGuideType(selectedProduct) && (
                                 <button
                                   onClick={() => setSizeModalOpen(true)}
-                                  className="text-[11px] text-ore-gold hover:underline uppercase tracking-wider font-semibold cursor-pointer"
+                                  className="text-xs text-ore-gold hover:underline uppercase tracking-wider font-semibold cursor-pointer"
                                 >
                                   {getSizeGuideType(selectedProduct) === 'chain' ? 'Guía de largos' : '¿No conocés tu talle?'}
                                 </button>
@@ -1786,12 +1846,12 @@ export default function App() {
                   <div className="grid grid-cols-3 gap-2 py-4 my-3 border-y border-white/10 bg-ore-card/40 rounded-lg px-2 sm:px-3">
                     <div className="flex flex-col items-center text-center space-y-1 px-1">
                       <div className="w-8 h-8 rounded-full bg-ore-gold/10 border border-ore-gold/30 flex items-center justify-center text-ore-gold">
-                        <span className="text-[11px] font-bold">15d</span>
+                        <span className="text-xs font-bold">15d</span>
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-ore-cream uppercase tracking-wider leading-snug">
+                      <span className="text-xs font-semibold text-ore-cream uppercase tracking-wider leading-snug">
                         Ajuste sin Cargo
                       </span>
-                      <span className="text-[10px] sm:text-[11px] text-ore-muted leading-snug">
+                      <span className="text-xs text-ore-muted leading-snug">
                         1 modificación por pieza (15 días)
                       </span>
                     </div>
@@ -1806,10 +1866,10 @@ export default function App() {
                           <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
                         </svg>
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-ore-cream uppercase tracking-wider leading-snug">
+                      <span className="text-xs font-semibold text-ore-cream uppercase tracking-wider leading-snug">
                         Estuche ORE
                       </span>
-                      <span className="text-[10px] sm:text-[11px] text-ore-muted leading-snug">
+                      <span className="text-xs text-ore-muted leading-snug">
                         Presentación de lujo
                       </span>
                     </div>
@@ -1818,24 +1878,25 @@ export default function App() {
                       <div className="w-8 h-8 rounded-full bg-ore-gold/10 border border-ore-gold/30 flex items-center justify-center text-ore-gold">
                         <Truck size={15} />
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-ore-cream uppercase tracking-wider leading-snug">
+                      <span className="text-xs font-semibold text-ore-cream uppercase tracking-wider leading-snug">
                         Envío Asegurado
                       </span>
-                      <span className="text-[10px] sm:text-[11px] text-ore-muted leading-snug">
+                      <span className="text-xs text-ore-muted leading-snug">
                         A todo el país
                       </span>
                     </div>
                   </div>
 
                   {/* Máximo 2 botones en detalle de producto */}
-                  <div className="space-y-3 pt-2">
+                  <div className="flex flex-col gap-3 pt-2">
                     <button
                       disabled={Number(selectedProduct.stock ?? 0) <= 0}
                       onClick={() => {
                         addToCart(selectedProduct, undefined, { openCart: false, showToast: false });
+                        setPostalError('');
                         setCheckoutModalOpen(true);
                       }}
-                      className={`w-full py-4 px-6 rounded-none flex items-center justify-center gap-2 ${
+                      className={`w-full py-3.5 px-6 rounded-none flex items-center justify-center gap-2.5 ${
                         Number(selectedProduct.stock ?? 0) > 0
                           ? BTN_GOLD_PRIMARY
                           : 'bg-white/10 text-ore-muted border border-white/10 uppercase text-xs tracking-widest font-semibold rounded-sm cursor-not-allowed'
@@ -1852,7 +1913,7 @@ export default function App() {
                         onClick={() => {
                           addToCart(selectedProduct, undefined, { openCart: false, showToast: true });
                         }}
-                        className={`w-full py-3.5 px-6 rounded-none flex items-center justify-center gap-2 ${BTN_GOLD_OUTLINE}`}
+                        className={`w-full py-3.5 px-6 rounded-none flex items-center justify-center gap-2.5 ${BTN_GOLD_OUTLINE}`}
                       >
                         <span>Agregar al carrito</span>
                       </button>
@@ -1881,7 +1942,7 @@ export default function App() {
                         <div className="aspect-square w-full overflow-hidden bg-ore-dark relative flex items-center justify-center">
                           {renderLastUnitBadge(relatedProduct)}
                           {Number(relatedProduct.stock) !== 1 && isProductNew(relatedProduct) && (
-                            <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[9px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 rounded shadow-md">
+                            <span className="absolute top-3 right-3 z-10 bg-ore-gold text-ore-dark text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded shadow-md">
                               Nuevo
                             </span>
                           )}
@@ -2083,7 +2144,7 @@ export default function App() {
                   <button
                     type="submit"
                     disabled={!goldForm.acceptedTerms || goldSubmitting}
-                    className={`w-full py-4 rounded-none ${
+                    className={`w-full py-3.5 px-6 rounded-none ${
                       goldForm.acceptedTerms && !goldSubmitting
                         ? BTN_GOLD_PRIMARY
                         : 'bg-white/10 text-ore-muted uppercase text-xs tracking-widest font-semibold rounded-sm cursor-not-allowed'
@@ -2092,7 +2153,7 @@ export default function App() {
                     {goldSubmitting ? 'Enviando...' : 'Solicitar Tasacion Profesional'}
                   </button>
 
-                  <p className="text-[11px] text-ore-muted text-center mt-3">
+                  <p className="text-xs text-ore-muted text-center mt-3">
                     Sus datos y consultas son absolutamente confidenciales y tratados bajo rigurosas normas de seguridad.
                   </p>
                 </div>
@@ -2170,7 +2231,7 @@ export default function App() {
                   href="https://wa.me/5492613737159"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full sm:w-auto py-3.5 px-8 rounded-none inline-flex items-center justify-center gap-2 ${BTN_GOLD_PRIMARY}`}
+                  className={`w-full sm:w-auto py-3.5 px-6 rounded-none inline-flex items-center justify-center gap-2 ${BTN_GOLD_PRIMARY}`}
                 >
                   <WhatsAppLogo />
                   <span>Escribir por WhatsApp</span>
@@ -2214,7 +2275,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] uppercase tracking-wider text-ore-gold hover:underline cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold uppercase tracking-wider text-ore-gold hover:underline cursor-pointer"
                     >
                       {showPassword ? 'Ocultar' : 'Ver'}
                     </button>
@@ -2313,7 +2374,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-ore-muted gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-ore-muted gap-2">
           <span>© {new Date().getFullYear()} ORE Joyería. Todos los derechos reservados.</span>
           <span>Mendoza, Argentina</span>
         </div>
@@ -2323,7 +2384,7 @@ export default function App() {
       {cartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
           <div className="w-full max-w-md bg-ore-card h-full border-l border-white/10 flex flex-col justify-between p-6 shadow-2xl overflow-y-auto">
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <h3 className="font-serif text-2xl text-ore-cream">Tu Carrito ({cartCount})</h3>
                 <button
@@ -2351,62 +2412,65 @@ export default function App() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {cart.map((item) => {
-                    const isEarringOrAbridor = isEarringOrAbbridorItem(item);
-                    const closureVal = getClosureValue(item);
+                  <div className="max-h-56 overflow-y-auto space-y-3 pr-1 bg-ore-dark/50 p-2.5 rounded-lg border border-white/10">
+                    {cart.map((item) => {
+                      const isEarringOrAbridor = isEarringOrAbbridorItem(item);
+                      const closureVal = getClosureValue(item);
 
-                    return (
-                      <div key={item.cartKey} className="flex gap-4 bg-ore-dark p-3.5 rounded-lg border border-white/5">
-                        <div className="w-16 h-16 rounded border border-white/10 shrink-0 overflow-hidden bg-ore-card flex items-center justify-center">
-                          {renderProductImage(item, 'w-full h-full object-cover')}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex justify-between items-start gap-2">
-                            <h4 className="font-serif text-sm text-ore-cream truncate">{item.name || item.title}</h4>
-                            <button
-                              onClick={() => removeFromCart(item.cartKey)}
-                              aria-label="Eliminar producto"
-                              className="text-red-400 hover:text-red-300 shrink-0 cursor-pointer"
-                            >
-                              <Trash2 size={14} />
-                            </button>
+                      return (
+                        <div key={item.cartKey} className="flex gap-3.5 bg-ore-dark p-3 rounded-lg border border-white/5">
+                          <div className="w-14 h-14 rounded border border-white/10 shrink-0 overflow-hidden bg-ore-card flex items-center justify-center">
+                            {renderProductImage(item, 'w-full h-full object-cover')}
                           </div>
-
-                          <p className="text-[11px] text-ore-muted mt-0.5">
-                            {isEarringOrAbridor
-                              ? (closureVal ? `Cierre: ${closureVal}` : item.category || 'Aros / Abridores')
-                              : (item.measure || item.size ? `Medida: ${item.measure || item.size}` : '')}
-                          </p>
-
-                          <div className="flex items-center justify-between mt-3">
-                            <div className="flex items-center gap-2 border border-white/15 rounded px-2 py-0.5 text-xs">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex justify-between items-start gap-2">
+                              <h4 className="font-serif text-sm text-ore-cream truncate">{item.name || item.title}</h4>
                               <button
-                                onClick={() => updateQty(item.cartKey, -1)}
-                                className="text-ore-muted hover:text-ore-gold px-1 cursor-pointer"
+                                onClick={() => removeFromCart(item.cartKey)}
+                                aria-label="Eliminar producto"
+                                className="text-red-400 hover:text-red-300 shrink-0 cursor-pointer"
                               >
-                                -
-                              </button>
-                              <span className="font-mono">{item.qty}</span>
-                              <button
-                                onClick={() => updateQty(item.cartKey, 1)}
-                                className="text-ore-muted hover:text-ore-gold px-1 cursor-pointer"
-                              >
-                                +
+                                <Trash2 size={14} />
                               </button>
                             </div>
-                            <span className="text-sm font-semibold text-ore-gold">
-                              ${Number(item.price * item.qty).toLocaleString('es-AR')}
-                            </span>
+
+                            <p className="text-xs text-ore-muted mt-0.5">
+                              {isEarringOrAbridor
+                                ? (closureVal ? `Cierre: ${closureVal}` : item.category || 'Aros / Abridores')
+                                : (item.measure || item.size ? `Medida: ${item.measure || item.size}` : '')}
+                            </p>
+
+                            <div className="flex items-center justify-between mt-2.5">
+                              <div className="flex items-center gap-2 border border-white/15 rounded px-2 py-0.5 text-xs">
+                                <button
+                                  onClick={() => updateQty(item.cartKey, -1)}
+                                  className="text-ore-muted hover:text-ore-gold px-1 cursor-pointer"
+                                >
+                                  -
+                                </button>
+                                <span className="font-mono">{item.qty}</span>
+                                <button
+                                  onClick={() => updateQty(item.cartKey, 1)}
+                                  className="text-ore-muted hover:text-ore-gold px-1 cursor-pointer"
+                                >
+                                  +
+                                </button>
+                              </div>
+                              <span className="text-sm font-semibold text-ore-gold">
+                                ${Number(item.price * item.qty).toLocaleString('es-AR')}
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                    <div ref={cartItemsEndRef} />
+                  </div>
 
                   {suggestedProducts.length > 0 && (
-                    <div className="pt-4 border-t border-white/10 space-y-2.5">
-                      <span className="text-[10px] uppercase tracking-widest text-ore-gold font-semibold block">
-                        Completá tu compra
+                    <div className="pt-3 border-t border-white/10 space-y-2.5">
+                      <span className="text-xs uppercase tracking-wider text-ore-gold font-semibold block">
+                        También te puede interesar
                       </span>
                       {suggestedProducts.map((sug) => (
                         <div
@@ -2419,7 +2483,7 @@ export default function App() {
                             </div>
                             <div className="min-w-0">
                               <p className="text-xs font-serif text-ore-cream truncate">{sug.name || sug.title}</p>
-                              <p className="text-[11px] text-ore-gold font-semibold">
+                              <p className="text-xs text-ore-gold font-semibold">
                                 ${Number(sug.price || 0).toLocaleString('es-AR')}
                               </p>
                             </div>
@@ -2440,26 +2504,28 @@ export default function App() {
             </div>
 
             {cart.length > 0 && (
-              <div className="border-t border-white/10 pt-5 mt-6 space-y-3">
+              <div className="border-t border-white/10 pt-4 mt-5 space-y-3">
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-ore-muted">Subtotal</span>
+                  <span className="text-ore-muted">Valor real</span>
                   <span className="text-lg font-bold text-ore-gold">${cartTotal.toLocaleString('es-AR')}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs text-ore-gold bg-ore-gold/10 px-3 py-2 rounded border border-ore-gold/25">
                   <span>Transferencia / Efectivo (-15%)</span>
-                  <strong className="font-bold">${cartTotalWithTransfer.toLocaleString('es-AR')}</strong>
+                  <strong className="font-bold text-sm">${cartTotalWithTransfer.toLocaleString('es-AR')}</strong>
                 </div>
 
                 <button
                   onClick={() => {
                     setCartOpen(false);
+                    setPostalError('');
                     setCheckoutModalOpen(true);
                   }}
-                  className={`w-full py-3.5 px-4 rounded-none flex items-center justify-center gap-2 ${BTN_GOLD_PRIMARY}`}
+                  className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2 ${BTN_GOLD_PRIMARY}`}
                 >
-                  <span>Continuar compra</span>
-                  <MercadoPagoLogo />
+                  <span>Iniciar compra</span>
                 </button>
+
+                {renderProtectedPurchaseNotice()}
               </div>
             )}
           </div>
@@ -2473,7 +2539,7 @@ export default function App() {
           onClick={() => setSizeModalOpen(false)}
         >
           <div
-            className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/40 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 relative text-xs"
+            className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/40 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 relative text-sm"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -2485,12 +2551,12 @@ export default function App() {
             </button>
 
             <h3 className="font-serif text-2xl text-ore-cream">Guía de Medidas y Talles</h3>
-            <p className="text-ore-muted leading-relaxed">
+            <p className="text-ore-muted leading-relaxed text-xs sm:text-sm">
               Si tenés dudas sobre la medida exacta de un anillo, cadena o pulsera, podés consultarnos con tu medida en milímetros o centímetros y te asesoramos sin cargo.
             </p>
 
-            <div className="bg-ore-dark p-4 rounded-lg border border-white/10 space-y-2">
-              <p className="text-ore-gold font-semibold uppercase tracking-wider text-[11px]">Referencias habituales</p>
+            <div className="bg-ore-dark p-4 rounded-lg border border-white/10 space-y-2 text-xs sm:text-sm">
+              <p className="text-ore-gold font-semibold uppercase tracking-wider text-xs">Referencias habituales</p>
               <p className="text-ore-cream/90">• Cadenas: 40–45 cm (al cuello), 50–55 cm (media), 60 cm (larga).</p>
               <p className="text-ore-cream/90">• Pulseras: 17–19 cm (estándar mujer / hombre según modelo).</p>
               <p className="text-ore-cream/90">• Anillos: medí el diámetro interno de un anillo que ya te quede cómodo.</p>
@@ -2509,32 +2575,41 @@ export default function App() {
 
       {/* MODAL DE CHECKOUT Y ENVÍO */}
       {checkoutModalOpen && (() => {
+        const cpClean = (postalCode || '').replace(/\D/g, '');
+        const hasValidPostalCode = cpClean.length >= 4;
         const envioInfo = calcularEnvioAndreani(postalCode, deliveryType, cartTotal);
-        const totalConEnvio = cartTotal + (envioInfo.calculado ? envioInfo.costo : 0);
-        const totalTransferConEnvio = cartTotalWithTransfer + (envioInfo.calculado ? envioInfo.costo : 0);
+        const costoEnvioActual = envioInfo.calculado ? envioInfo.costo : 0;
+        const valorFinalConEnvio = cartTotal + costoEnvioActual;
+        const descuentoAhorro = Math.round(cartTotal * 0.15);
+        const valorFinalConDescuentoYEnvio = Math.max(cartTotal - descuentoAhorro, 0) + costoEnvioActual;
 
-        const buildOrderSummaryLines = () => {
+        const handleTransferWhatsApp = (e) => {
+          e.preventDefault();
+          if (!hasValidPostalCode) {
+            setPostalError('Indicá tu código postal (mínimo 4 dígitos) para calcular el envío y continuar.');
+            return;
+          }
+          setPostalError('');
+
           const itemsText = cart.map((item) => {
             const isEarringOrAbridor = isEarringOrAbbridorItem(item);
-            const closureVal = getClosureValue(item);
-            const detail = isEarringOrAbridor
-              ? (closureVal ? ` | Cierre: ${closureVal}` : '')
-              : ((item.measure || item.size) ? ` | Medida: ${item.measure || item.size}` : '');
-            return `• ${item.name || item.title} (ORE-${String(item.id).padStart(4, '0')})${detail} x${item.qty} - $${Number(item.price * item.qty).toLocaleString('es-AR')}`;
+            const detail = !isEarringOrAbridor && (item.measure || item.size)
+              ? ` | Medida: ${item.measure || item.size}`
+              : '';
+            return `• ${item.qty}x ${item.name || item.title} (Código ORE-${String(item.id).padStart(4, '0')})${detail} - $${Number(item.price * item.qty).toLocaleString('es-AR')}`;
           });
 
-          return [
-            'Hola ORE Joyería! Quiero realizar el siguiente pedido:',
+          const message = [
+            'Hola ORE Joyería! Quiero realizar el siguiente pedido abonando por *Transferencia / Efectivo (15% OFF)*:',
             '',
             ...itemsText,
             '',
-            `*Subtotal:* $${cartTotal.toLocaleString('es-AR')}`,
-            envioInfo.calculado
-              ? `*Envío (${envioInfo.zona}):* $${Number(envioInfo.costo).toLocaleString('es-AR')}`
-              : `*Entrega:* ${deliveryType === 'domicilio' ? 'A domicilio' : 'Retiro / Sucursal'}`,
-            `*Total Regular:* $${totalConEnvio.toLocaleString('es-AR')}`,
-            `*Total Transferencia / Efectivo (-15%):* $${totalTransferConEnvio.toLocaleString('es-AR')}`
+            `*Envío (${envioInfo.zona}):* $${Number(costoEnvioActual).toLocaleString('es-AR')}`,
+            `*Descuento:* -$${descuentoAhorro.toLocaleString('es-AR')}`,
+            `*Valor Final:* $${valorFinalConDescuentoYEnvio.toLocaleString('es-AR')}`
           ].join('\n');
+
+          window.open(`https://wa.me/5492613737159?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
         };
 
         return (
@@ -2543,7 +2618,7 @@ export default function App() {
             onClick={() => setCheckoutModalOpen(false)}
           >
             <div
-              className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/40 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 relative text-xs"
+              className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/40 rounded-2xl p-6 sm:p-7 shadow-2xl space-y-4 relative text-xs sm:text-sm"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -2556,21 +2631,21 @@ export default function App() {
               </button>
 
               <div>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-ore-gold font-semibold">Finalizar Compra</span>
+                <span className="text-xs uppercase tracking-[0.2em] text-ore-gold font-semibold">Finalizar Compra</span>
                 <h3 className="font-serif text-2xl text-ore-cream mt-0.5">Resumen y Envío</h3>
               </div>
 
-              <div className="space-y-2 max-h-40 overflow-y-auto bg-ore-dark p-3.5 rounded-lg border border-white/10">
+              <div className="space-y-2 max-h-36 overflow-y-auto bg-ore-dark p-3.5 rounded-lg border border-white/10 text-xs">
                 {cart.map((item) => {
                   const isEarringOrAbridor = isEarringOrAbbridorItem(item);
                   const closureVal = getClosureValue(item);
                   return (
                     <div key={item.cartKey} className="flex justify-between gap-2 text-ore-cream">
                       <span>
-                        {item.qty}x {item.name || item.title}
+                        {item.qty}x {item.name || item.title} (ORE-{String(item.id).padStart(4, '0')})
                         {isEarringOrAbridor
-                          ? (closureVal ? ` (Cierre: ${closureVal})` : '')
-                          : ((item.measure || item.size) ? ` (${item.measure || item.size})` : '')}
+                          ? (closureVal ? ` • Cierre: ${closureVal}` : '')
+                          : ((item.measure || item.size) ? ` • Medida: ${item.measure || item.size}` : '')}
                       </span>
                       <span className="text-ore-gold font-semibold shrink-0">
                         ${Number(item.price * item.qty).toLocaleString('es-AR')}
@@ -2582,23 +2657,28 @@ export default function App() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-ore-muted mb-1">Código Postal</label>
+                  <label className="block text-xs uppercase tracking-wider text-ore-muted mb-1">Código Postal *</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     maxLength={8}
                     placeholder="Ej: 5500"
                     value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value.replace(/\D/g, ''))}
-                    className="w-full bg-ore-dark border border-white/15 rounded p-2.5 text-xs text-ore-cream focus:outline-none focus:border-ore-gold"
+                    onChange={(e) => {
+                      setPostalCode(e.target.value.replace(/\D/g, ''));
+                      if (postalError) setPostalError('');
+                    }}
+                    className={`w-full bg-ore-dark border rounded p-2.5 text-sm text-ore-cream focus:outline-none ${
+                      postalError ? 'border-red-400 focus:border-red-400' : 'border-white/15 focus:border-ore-gold'
+                    }`}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-ore-muted mb-1">Modalidad de Entrega</label>
+                  <label className="block text-xs uppercase tracking-wider text-ore-muted mb-1">Modalidad de Entrega</label>
                   <select
                     value={deliveryType}
                     onChange={(e) => setDeliveryType(e.target.value)}
-                    className="w-full bg-ore-dark border border-white/15 rounded p-2.5 text-xs text-ore-cream focus:outline-none focus:border-ore-gold cursor-pointer"
+                    className="w-full bg-ore-dark border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold cursor-pointer"
                   >
                     <option value="domicilio">Envío a Domicilio</option>
                     <option value="sucursal">Sucursal / Retiro</option>
@@ -2606,47 +2686,64 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="bg-ore-dark/80 p-3.5 rounded-lg border border-white/10 space-y-1.5">
-                <p className="text-[11px] text-ore-muted">{envioInfo.zona}</p>
+              {postalError && (
+                <p className="text-xs text-red-400 font-medium bg-red-950/40 border border-red-400/40 rounded px-3 py-2">
+                  {postalError}
+                </p>
+              )}
+
+              <div className="bg-ore-dark/80 p-4 rounded-lg border border-white/10 space-y-2 text-xs sm:text-sm">
+                <p className="text-xs text-ore-muted">{envioInfo.zona}</p>
                 <div className="flex justify-between text-ore-cream pt-1">
-                  <span>Subtotal:</span>
+                  <span>Valor real:</span>
                   <strong>${cartTotal.toLocaleString('es-AR')}</strong>
                 </div>
-                {envioInfo.calculado && (
-                  <div className="flex justify-between text-ore-cream">
-                    <span>Envío:</span>
-                    <strong>${Number(envioInfo.costo).toLocaleString('es-AR')}</strong>
-                  </div>
-                )}
-                <div className="flex justify-between text-ore-gold text-sm font-bold border-t border-white/10 pt-2">
-                  <span>Total:</span>
-                  <span>${totalConEnvio.toLocaleString('es-AR')}</span>
+                <div className="flex justify-between text-ore-cream">
+                  <span>Envío:</span>
+                  <strong>{hasValidPostalCode ? `$${Number(costoEnvioActual).toLocaleString('es-AR')}` : 'A calcular con CP'}</strong>
                 </div>
-                <div className="flex justify-between text-emerald-300 text-xs font-semibold">
-                  <span>Transferencia / Efectivo (-15%):</span>
-                  <span>${totalTransferConEnvio.toLocaleString('es-AR')}</span>
+                <div className="flex justify-between text-ore-gold text-sm sm:text-base font-bold border-t border-white/10 pt-2">
+                  <span>Valor final (Tarjeta / MP):</span>
+                  <span>{hasValidPostalCode ? `$${valorFinalConEnvio.toLocaleString('es-AR')}` : 'Ingresá tu CP'}</span>
+                </div>
+                <div className="flex justify-between text-emerald-300 text-xs sm:text-sm font-semibold">
+                  <span>Valor Final Transferencia (-${descuentoAhorro.toLocaleString('es-AR')}):</span>
+                  <span>{hasValidPostalCode ? `$${valorFinalConDescuentoYEnvio.toLocaleString('es-AR')}` : 'Ingresá tu CP'}</span>
                 </div>
               </div>
 
-              <div className="space-y-2.5 pt-1">
-                <a
-                  href={`https://wa.me/5492613737159?text=${encodeURIComponent(buildOrderSummaryLines())}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-full py-3.5 px-4 rounded-none flex items-center justify-center gap-2 ${BTN_GOLD_PRIMARY}`}
+              <div className="flex flex-col gap-3 pt-1">
+                <button
+                  type="button"
+                  disabled={!hasValidPostalCode || mpLoading}
+                  onClick={() => handleMercadoPagoDirectPay(cpClean, hasValidPostalCode, costoEnvioActual, envioInfo)}
+                  aria-disabled={!hasValidPostalCode || mpLoading}
+                  className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2.5 ${
+                    hasValidPostalCode && !mpLoading
+                      ? BTN_GOLD_PRIMARY
+                      : 'bg-white/10 text-ore-muted border border-white/15 font-serif uppercase text-xs tracking-[0.18em] font-semibold cursor-not-allowed'
+                  }`}
                 >
-                  <WhatsAppLogo />
-                  <span>Confirmar pedido por WhatsApp</span>
-                </a>
+                  <span>{mpLoading ? 'Redirigiendo...' : 'Pagar'}</span>
+                  <MercadoPagoLogo />
+                </button>
 
                 <button
                   type="button"
-                  onClick={() => setCheckoutModalOpen(false)}
-                  className={`w-full py-3 px-4 rounded-none ${BTN_GOLD_OUTLINE}`}
+                  onClick={handleTransferWhatsApp}
+                  aria-disabled={!hasValidPostalCode}
+                  className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2.5 ${
+                    hasValidPostalCode
+                      ? BTN_GOLD_OUTLINE
+                      : 'bg-black/25 text-ore-muted border border-white/15 font-serif uppercase text-xs tracking-[0.18em] font-semibold cursor-not-allowed'
+                  }`}
                 >
-                  Seguir revisando
+                  <span>Transferencia</span>
+                  <WhatsAppLogo className="w-4 h-4 text-emerald-400" />
                 </button>
               </div>
+
+              {renderProtectedPurchaseNotice()}
             </div>
           </div>
         );
