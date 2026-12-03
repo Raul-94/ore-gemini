@@ -110,23 +110,49 @@ export default function AdminDashboard({
     return Number.isNaN(parsed) || parsed < 0 ? 0 : parsed;
   };
 
-  const isEarringCategory = (catId) => {
-    if (!catId) return false;
+  const getCategoryNameById = (catId) => {
+    if (!catId) return '';
     const found = categories.find((c) => String(c.id) === String(catId));
-    const catName = (found?.name || '').toLowerCase().trim();
-    return catName === 'aros' || catName === 'aro' || catName.includes('aro');
+    return (found?.name || '').toLowerCase().trim();
   };
 
-  const isEarringProduct = (product) => {
-    const catName = (
+  // Detecta Aros y Abridores de forma separada
+  const isEarringsCategoryName = (catName) => {
+    const clean = (catName || '').toLowerCase().trim();
+    return clean === 'aros' || clean === 'aro';
+  };
+
+  const isOpenersCategoryName = (catName) => {
+    const clean = (catName || '').toLowerCase().trim();
+    return clean === 'abridores' || clean === 'abridor';
+  };
+
+  const usesClosureByCategoryId = (catId) => {
+    const catName = getCategoryNameById(catId);
+    return isEarringsCategoryName(catName) || isOpenersCategoryName(catName);
+  };
+
+  const getClosureCategoryLabel = (catId) => {
+    const catName = getCategoryNameById(catId);
+    if (isOpenersCategoryName(catName)) return 'Abridores';
+    return 'Aros';
+  };
+
+  const getProductCategoryLabel = (product) => {
+    const rawCat =
       product?.category ||
       product?.categories?.name ||
       categories.find((c) => String(c.id) === String(product?.category_id))?.name ||
-      ''
-    )
-      .toLowerCase()
-      .trim();
-    return catName === 'aros' || catName === 'aro' || catName.includes('aro');
+      '';
+    const clean = rawCat.toLowerCase().trim();
+    if (isOpenersCategoryName(clean)) return 'Abridores';
+    if (isEarringsCategoryName(clean)) return 'Aros';
+    return rawCat;
+  };
+
+  const usesClosureForProduct = (product) => {
+    const label = getProductCategoryLabel(product).toLowerCase().trim();
+    return label === 'aros' || label === 'abridores';
   };
 
   const resolveClosureValue = () => {
@@ -156,16 +182,16 @@ export default function AdminDashboard({
         return;
       }
 
-      const earringMode = isEarringCategory(selectedCategory);
-      const finalClosure = earringMode ? resolveClosureValue() : null;
+      const closureMode = usesClosureByCategoryId(selectedCategory);
+      const finalClosure = closureMode ? resolveClosureValue() : null;
 
-      if (earringMode && closureType === 'Otro' && !customClosure.trim()) {
-        setMessage('Error: Especificá el tipo de cierre para el aro.');
+      if (closureMode && closureType === 'Otro' && !customClosure.trim()) {
+        setMessage('Error: Especificá el tipo de cierre.');
         setLoading(false);
         return;
       }
 
-      let imageUrl = currentImageUrl;
+      let imageUrl = currentImageUrl || null;
 
       if (imageFile) {
         const fileExt = imageFile.name.split('.').pop();
@@ -187,12 +213,12 @@ export default function AdminDashboard({
 
       const productData = {
         title: title.trim(),
-        description,
+        description: description.trim() || '',
         price: Number.isNaN(cleanPrice) ? 0 : cleanPrice,
         stock: cleanStock,
         category_id: selectedCategory ? parseInt(selectedCategory, 10) : null,
         material_id: selectedMaterial ? parseInt(selectedMaterial, 10) : null,
-        measure: earringMode ? null : (measure.trim() || null),
+        measure: closureMode ? null : (measure.trim() || null),
         closure_type: finalClosure,
         image_url: imageUrl
       };
@@ -239,8 +265,8 @@ export default function AdminDashboard({
     setSelectedCategory(catId);
     setSelectedMaterial(product.material_id || '');
 
-    const earringMode = isEarringProduct(product);
-    if (earringMode) {
+    const closureMode = usesClosureForProduct(product);
+    if (closureMode) {
       setMeasure('');
       const existingClosure = product.closure_type || product.closure || '';
       const standardClosures = CLOSURE_OPTIONS.slice(0, -1);
@@ -365,7 +391,8 @@ export default function AdminDashboard({
     return matchesSearch && matchesCategory && matchesStock;
   });
 
-  const earringSelected = isEarringCategory(selectedCategory);
+  const closureSelected = usesClosureByCategoryId(selectedCategory);
+  const closureCategoryLabel = getClosureCategoryLabel(selectedCategory);
 
   return (
     <div className="space-y-10">
@@ -510,7 +537,7 @@ export default function AdminDashboard({
           <form onSubmit={handleAddCategory} className="flex gap-2">
             <input
               type="text"
-              placeholder="Ej: Anillos, Cadenas, Aros"
+              placeholder="Ej: Anillos, Cadenas, Aros, Abridores"
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
               className="flex-1 bg-ore-dark border border-white/10 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
@@ -678,7 +705,7 @@ export default function AdminDashboard({
                   onChange={(e) => {
                     const nextCat = e.target.value;
                     setSelectedCategory(nextCat);
-                    if (isEarringCategory(nextCat)) {
+                    if (usesClosureByCategoryId(nextCat)) {
                       setMeasure('');
                     } else {
                       setClosureType('');
@@ -704,11 +731,11 @@ export default function AdminDashboard({
               </div>
             </div>
 
-            {earringSelected ? (
+            {closureSelected ? (
               <div className="space-y-3 bg-ore-dark/60 border border-ore-gold/25 rounded-lg p-4">
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-ore-gold mb-1">
-                    Tipo de cierre (Aros)
+                    Tipo de cierre ({closureCategoryLabel})
                   </label>
                   <select
                     value={closureType}
@@ -757,6 +784,7 @@ export default function AdminDashboard({
                 rows="3"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
+                placeholder="Dejar vacío si no querés mostrar descripción"
                 className="w-full bg-ore-dark border border-white/10 rounded p-3 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
               />
             </div>
@@ -870,7 +898,7 @@ export default function AdminDashboard({
               const prodImg = p.image || p.image_url;
               const prodStock = normalizeStock(p.stock);
               const isOutOfStock = prodStock === 0;
-              const isEarring = isEarringProduct(p);
+              const usesClosure = usesClosureForProduct(p);
               const closureLabel = p.closure_type || p.closure || '';
 
               return (
@@ -888,7 +916,24 @@ export default function AdminDashboard({
                         className={`w-14 h-14 object-cover rounded border border-white/10 ${isOutOfStock ? 'opacity-60' : ''}`}
                       />
                     ) : (
-                      <div className="w-14 h-14 bg-ore-dark border border-white/10 rounded flex items-center justify-center text-[10px] text-ore-muted italic">Sin foto</div>
+                      <div className="w-14 h-14 bg-ore-dark border border-ore-gold/30 rounded flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 80 80" className="w-11 h-11" aria-hidden="true">
+                          <circle cx="40" cy="40" r="35" fill="none" stroke="#D4AF37" strokeWidth="1.6" />
+                          <circle cx="40" cy="40" r="30.5" fill="none" stroke="#D4AF37" strokeWidth="1.1" opacity="0.85" />
+                          <text
+                            x="40"
+                            y="45"
+                            textAnchor="middle"
+                            fill="#D4AF37"
+                            fontFamily="Georgia, 'Times New Roman', serif"
+                            fontSize="16"
+                            fontWeight="700"
+                            letterSpacing="2"
+                          >
+                            ORE
+                          </text>
+                        </svg>
+                      </div>
                     )}
                     <div>
                       <h4 className="font-serif text-base text-ore-cream flex flex-wrap items-center gap-2">
@@ -907,7 +952,7 @@ export default function AdminDashboard({
                         Stock: <strong className={isOutOfStock ? 'text-red-400' : 'text-ore-cream'}>{prodStock} u.</strong> |
                         Cat: {p.category || p.categories?.name || 'N/A'} |
                         Mat: {p.material || p.materials?.name || 'N/A'}{' '}
-                        {isEarring
+                        {usesClosure
                           ? (closureLabel ? `| Cierre: ${closureLabel}` : '')
                           : (p.measure ? `| Medida: ${p.measure}` : '')}
                       </p>
