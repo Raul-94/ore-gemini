@@ -2194,7 +2194,7 @@ export default function App() {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (adminPin === 'ore2026') {
+                    if (adminPin === 'Francesca#230426') {
                       setIsAdminAuthenticated(true);
                       sessionStorage.setItem('ore_admin_auth', 'true');
                     } else {
