@@ -36,11 +36,11 @@ function ChristmasMotionOverlay({ snowCount = 24 }) {
   );
 
   const ornaments = [
-    { id: 'orn-1', symbol: '❄', left: '9%', duration: '13s', delay: '-2s', size: '13px' },
-    { id: 'orn-2', symbol: '✦', left: '24%', duration: '15s', delay: '-6s', size: '12px' },
-    { id: 'orn-3', symbol: '❅', left: '52%', duration: '12s', delay: '-4s', size: '14px' },
-    { id: 'orn-4', symbol: '✦', left: '74%', duration: '16s', delay: '-8s', size: '12px' },
-    { id: 'orn-5', symbol: '❄', left: '89%', duration: '14s', delay: '-5s', size: '13px' },
+    { id: 'orn-1', symbol: '?', left: '9%', duration: '13s', delay: '-2s', size: '13px' },
+    { id: 'orn-2', symbol: '?', left: '24%', duration: '15s', delay: '-6s', size: '12px' },
+    { id: 'orn-3', symbol: '?', left: '52%', duration: '12s', delay: '-4s', size: '14px' },
+    { id: 'orn-4', symbol: '?', left: '74%', duration: '16s', delay: '-8s', size: '12px' },
+    { id: 'orn-5', symbol: '?', left: '89%', duration: '14s', delay: '-5s', size: '13px' },
   ];
 
   return (
@@ -136,7 +136,7 @@ function ChristmasRotatingBanner({ messages = [] }) {
           visible ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        ✦ {messages[activeIndex]} ✦
+        ? {messages[activeIndex]} ?
       </span>
     </div>
   );
@@ -337,7 +337,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
         >
           {sleighHovered && !sleighModalOpen && (
             <div className="mb-1 px-2.5 py-0.5 rounded-full bg-ore-card/95 border border-ore-gold/70 text-[11px] font-semibold tracking-wider text-ore-gold whitespace-nowrap shadow-lg text-center">
-              ✦ Tocá el regalo para ver tu sorpresa ✦
+              ? Tocá el regalo para ver tu sorpresa ?
             </div>
           )}
 
@@ -450,7 +450,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
 
             <div className="space-y-2">
               <span className="text-xs uppercase tracking-[0.22em] text-ore-gold font-semibold">
-                ✦ Felices Fiestas • ORE Joyería ✦
+                ? Felices Fiestas • ORE Joyería ?
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-ore-cream leading-snug">
                 Felices Fiestas te desea ORE Joyería
@@ -578,6 +578,120 @@ export default function App() {
 
   const [postalCode, setPostalCode] = useState('');
   const [deliveryType, setDeliveryType] = useState('domicilio');
+
+  const [mpStepOpen, setMpStepOpen] = useState(false);
+  const [customerData, setCustomerData] = useState({
+    name: '',
+    phone: '',
+    address: '',
+    city: '',
+    province: '',
+    locality: ''
+  });
+  const [thankYouOrder, setThankYouOrder] = useState(null);
+
+  const PROVINCIAS_LOCALIDADES_AR = {
+    'Buenos Aires': [
+      'La Plata', 'Mar del Plata', 'Bahía Blanca', 'Tandil', 'San Nicolás',
+      'Pergamino', 'Olavarría', 'Junín', 'Zárate', 'Campana', 'Luján',
+      'Quilmes', 'Lanús', 'Avellaneda', 'Lomas de Zamora', 'Morón',
+      'San Isidro', 'Vicente López', 'Tigre', 'Pilar', 'San Martín',
+      'Merlo', 'Moreno', 'La Matanza / San Justo'
+    ],
+    'CABA': [
+      'Palermo', 'Belgrano', 'Recoleta', 'Caballito', 'Almagro',
+      'Villa Urquiza', 'Flores', 'Villa Devoto', 'Microcentro / San Nicolás',
+      'Puerto Madero', 'Barracas', 'Núñez', 'Colegiales', 'Chacarita', 'Boedo'
+    ],
+    'Catamarca': [
+      'San Fernando del Valle de Catamarca', 'Valle Viejo', 'Fray Mamerto Esquiú',
+      'Belén', 'Andalgalá', 'Tinogasta', 'Santa María'
+    ],
+    'Chaco': [
+      'Resistencia', 'Presidencia Roque Sáenz Peña', 'Villa Ángela',
+      'Charata', 'General José de San Martín', 'Barranqueras'
+    ],
+    'Chubut': [
+      'Comodoro Rivadavia', 'Trelew', 'Puerto Madryn',
+      'Esquel', 'Rawson', 'Sarmiento'
+    ],
+    'Córdoba': [
+      'Córdoba Capital', 'Villa Carlos Paz', 'Río Cuarto', 'Villa María',
+      'San Francisco', 'Alta Gracia', 'Jesús María', 'Bell Ville',
+      'Río Tercero', 'Cosquín', 'La Falda'
+    ],
+    'Corrientes': [
+      'Corrientes Capital', 'Goya', 'Paso de los Libres',
+      'Curuzú Cuatiá', 'Mercedes', 'Bella Vista', 'Esquina'
+    ],
+    'Entre Ríos': [
+      'Paraná', 'Concordia', 'Gualeguaychú', 'Concepción del Uruguay',
+      'Villaguay', 'Chajarí', 'Victoria', 'La Paz', 'Colón'
+    ],
+    'Formosa': [
+      'Formosa Capital', 'Clorinda', 'Pirané', 'El Colorado', 'Las Lomitas'
+    ],
+    'Jujuy': [
+      'San Salvador de Jujuy', 'Palpalá', 'San Pedro de Jujuy',
+      'Libertador General San Martín', 'Perico', 'Humahuaca', 'Tilcara'
+    ],
+    'La Pampa': [
+      'Santa Rosa', 'General Pico', 'General Acha', 'Eduardo Castex', 'Toay'
+    ],
+    'La Rioja': [
+      'La Rioja Capital', 'Chilecito', 'Aimogasta', 'Chamical', 'Chepes'
+    ],
+    'Mendoza': [
+      'Ciudad de Mendoza', 'Godoy Cruz', 'Guaymallén', 'Las Heras',
+      'Maipú', 'Luján de Cuyo', 'San Martín', 'Rivadavia', 'Junín',
+      'Tunuyán', 'Tupungato', 'San Carlos', 'San Rafael', 'General Alvear',
+      'Malargüe', 'Lavalle'
+    ],
+    'Misiones': [
+      'Posadas', 'Oberá', 'Eldorado', 'Puerto Iguazú',
+      'Apóstoles', 'Leandro N. Alem', 'Montecarlo'
+    ],
+    'Neuquén': [
+      'Neuquén Capital', 'San Martín de los Andes', 'Villa La Angostura',
+      'Cutral Có', 'Plaza Huincul', 'Zapala', 'Centenario', 'Plottier'
+    ],
+    'Río Negro': [
+      'San Carlos de Bariloche', 'General Roca', 'Cipolletti', 'Viedma',
+      'Villa Regina', 'Choele Choel', 'El Bolsón', 'San Antonio Oeste'
+    ],
+    'Salta': [
+      'Salta Capital', 'San Ramón de la Nueva Orán', 'Tartagal',
+      'General Güemes', 'Cafayate', 'Metán', 'Rosario de la Frontera'
+    ],
+    'San Juan': [
+      'San Juan Capital', 'Rivadavia', 'Santa Lucía', 'Rawson',
+      'Chimbas', 'Pocito', 'Caucete', 'Jáchal'
+    ],
+    'San Luis': [
+      'San Luis Capital', 'Villa Mercedes', 'Merlo',
+      'Juana Koslay', 'La Punta', 'Concarán'
+    ],
+    'Santa Cruz': [
+      'Río Gallegos', 'Caleta Olivia', 'El Calafate',
+      'Pico Truncado', 'Puerto Deseado', 'Las Heras'
+    ],
+    'Santa Fe': [
+      'Rosario', 'Santa Fe Capital', 'Rafaela', 'Venado Tuerto',
+      'Reconquista', 'Villa Gobernador Gálvez', 'San Lorenzo',
+      'Santo Tomé', 'Esperanza', 'Casilda'
+    ],
+    'Santiago del Estero': [
+      'Santiago del Estero Capital', 'La Banda',
+      'Termas de Río Hondo', 'Añatuya', 'Frías'
+    ],
+    'Tierra del Fuego': [
+      'Ushuaia', 'Río Grande', 'Tolhuin'
+    ],
+    'Tucumán': [
+      'San Miguel de Tucumán', 'Yerba Buena', 'Tafí Viejo',
+      'Banda del Río Salí', 'Concepción', 'Aguilares', 'Monteros'
+    ]
+  };
 
   const calcularEnvioAndreani = (cp, tipoEntrega, subtotalCarrito) => {
     const cpClean = (cp || '').replace(/\D/g, '');
@@ -843,6 +957,47 @@ export default function App() {
       window.removeEventListener('hashchange', handleRouteChange);
     };
   }, [products]);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashQuery = window.location.hash.includes('?')
+      ? window.location.hash.split('?')[1]
+      : '';
+    const hashParams = new URLSearchParams(hashQuery);
+
+    const mpStatus = searchParams.get('mp') || hashParams.get('mp');
+    const orderParam = searchParams.get('order') || hashParams.get('order');
+
+    if (mpStatus === 'success') {
+      try {
+        const savedOrderRaw = localStorage.getItem('ore_last_order');
+        const savedOrder = savedOrderRaw ? JSON.parse(savedOrderRaw) : null;
+
+        if (savedOrder && (!orderParam || savedOrder.order_code === orderParam)) {
+          setThankYouOrder(savedOrder);
+          setCart([]);
+          localStorage.removeItem('ore_cart');
+        } else if (orderParam) {
+          supabase
+            .from('orders')
+            .select('*')
+            .eq('order_code', orderParam)
+            .single()
+            .then(({ data }) => {
+              if (data) {
+                setThankYouOrder(data);
+                setCart([]);
+                localStorage.removeItem('ore_cart');
+              }
+            });
+        }
+      } catch (e) {
+        console.error('Error recuperando orden:', e);
+      }
+
+      window.history.replaceState(null, '', `${window.location.pathname}#/`);
+    }
+  }, []);
 
   const availableProducts = sortByPriceAsc(
     products.filter((p) => Number(p.stock ?? 0) > 0)
@@ -1182,23 +1337,106 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isMpFormComplete = (envioInfo) => {
+    const hasBasic =
+      customerData.name.trim().length > 0 &&
+      customerData.phone.trim().length > 0;
+
+    if (!hasBasic) return false;
+
+    if (envioInfo?.esMendoza || deliveryType === 'domicilio') {
+      return (
+        customerData.address.trim().length > 0 &&
+        customerData.city.trim().length > 0
+      );
+    }
+
+    return Boolean(customerData.province && customerData.locality);
+  };
+
   const handleMercadoPagoDirectPay = async (cpClean, hasValidPostalCode, costoEnvioActual, envioInfo) => {
     if (!hasValidPostalCode) {
       setPostalError('Indicá tu código postal (mínimo 4 dígitos) para calcular el envío y continuar.');
       return;
     }
 
+    if (!mpStepOpen) {
+      setPostalError('');
+      setMpStepOpen(true);
+      return;
+    }
+
+    if (!customerData.name.trim() || !customerData.phone.trim()) {
+      setPostalError('Completá tu nombre y teléfono/WhatsApp para registrar el envío.');
+      return;
+    }
+
+    if (envioInfo.esMendoza || deliveryType === 'domicilio') {
+      if (!customerData.address.trim() || !customerData.city.trim()) {
+        setPostalError('Completá tu dirección exacta y localidad para registrar el envío.');
+        return;
+      }
+    } else if (!customerData.province || !customerData.locality) {
+      setPostalError('Seleccioná tu provincia y localidad para el envío a sucursal Andreani.');
+      return;
+    }
+
     setPostalError('');
     setMpLoading(true);
 
+    const orderCode = `ORE-${Date.now().toString().slice(-6)}`;
+    const totalConEnvio = cartTotal + Number(costoEnvioActual || 0);
+    const destinoTexto = (envioInfo.esMendoza || deliveryType === 'domicilio')
+      ? `${customerData.address.trim()}, ${customerData.city.trim()}${
+          deliveryType === 'sucursal' && envioInfo.esMendoza ? ' (Retiro en ORE - Mendoza)' : ''
+        }`
+      : `Sucursal Andreani - ${customerData.locality}, ${customerData.province}`;
+
+    const orderRecord = {
+      order_code: orderCode,
+      customer_name: customerData.name.trim(),
+      customer_phone: customerData.phone.trim(),
+      customer_address: destinoTexto,
+      customer_city: (envioInfo.esMendoza || deliveryType === 'domicilio')
+        ? customerData.city.trim()
+        : (customerData.locality || 'Mendoza'),
+      postal_code: cpClean,
+      delivery_type: deliveryType,
+      shipping_label: envioInfo.zona,
+      shipping_cost: Number(costoEnvioActual || 0),
+      items: cart.map((item) => ({
+        id: item.id,
+        name: item.name || item.title,
+        category: item.category,
+        material: item.material,
+        measure: item.measure || item.size || '',
+        closure: getClosureValue(item),
+        qty: item.qty,
+        price: item.price
+      })),
+      subtotal: cartTotal,
+      total: totalConEnvio,
+      payment_method: 'Mercado Pago',
+      payment_status: 'pending'
+    };
+
     try {
+      await supabase.from('orders').insert([orderRecord]);
+      localStorage.setItem('ore_last_order', JSON.stringify(orderRecord));
+
       const { data, error } = await supabase.functions.invoke('quick-responder', {
         body: {
+          orderCode,
+          customer: {
+            ...customerData,
+            address: destinoTexto
+          },
           items: cart,
           shippingCost: costoEnvioActual,
           shippingLabel: envioInfo.zona,
           postalCode: cpClean,
-          deliveryType
+          deliveryType,
+          originUrl: window.location.origin
         }
       });
 
@@ -1214,7 +1452,6 @@ export default function App() {
       setMpLoading(false);
     }
   };
-
   const hasFreeShippingBar = cartCount > 0 && !cartOpen && !checkoutModalOpen && !sizeModalOpen;
   const showFloatingWhatsapp = !cartOpen && !checkoutModalOpen && !sizeModalOpen && !hasFreeShippingBar && !addedToast;
 
@@ -1807,7 +2044,7 @@ export default function App() {
                       </div>
 
                       <div className="inline-block bg-ore-gold/10 border border-ore-gold/30 px-3 py-1 rounded text-xs text-ore-gold font-medium">
-                        ✦ 15% de descuento abonando por transferencia o efectivo: <strong className="font-bold">${Math.round(selectedProduct.price * 0.85).toLocaleString('es-AR')}</strong>
+                        ? 15% de descuento abonando por transferencia o efectivo: <strong className="font-bold">${Math.round(selectedProduct.price * 0.85).toLocaleString('es-AR')}</strong>
                       </div>
                     </div>
 
@@ -1826,7 +2063,7 @@ export default function App() {
                         if (stockActual === 1) {
                           return (
                             <p className="text-xs text-ore-gold flex items-center gap-1.5 font-medium">
-                              <span>✦</span> Pieza única disponible en taller — Lista para entrega inmediata.
+                              <span>?</span> Pieza única disponible en taller — Lista para entrega inmediata.
                             </p>
                           );
                         }
@@ -1834,7 +2071,7 @@ export default function App() {
                         if (stockActual <= 3) {
                           return (
                             <p className="text-xs text-amber-400 flex items-center gap-1.5 font-medium">
-                              <span>✦</span> Disponibilidad limitada: Quedan solo {stockActual} unidades.
+                              <span>?</span> Disponibilidad limitada: Quedan solo {stockActual} unidades.
                             </p>
                           );
                         }
@@ -1950,6 +2187,7 @@ export default function App() {
                       onClick={() => {
                         addToCart(selectedProduct, undefined, { openCart: false, showToast: false });
                         setPostalError('');
+                        setMpStepOpen(false);
                         setCheckoutModalOpen(true);
                       }}
                       className={`w-full py-3.5 px-6 rounded-none flex items-center justify-center gap-2.5 ${
@@ -2574,6 +2812,7 @@ export default function App() {
                   onClick={() => {
                     setCartOpen(false);
                     setPostalError('');
+                    setMpStepOpen(false);
                     setCheckoutModalOpen(true);
                   }}
                   className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2 ${BTN_GOLD_PRIMARY}`}
@@ -2638,6 +2877,7 @@ export default function App() {
         const valorFinalConEnvio = cartTotal + costoEnvioActual;
         const descuentoAhorro = Math.round(cartTotal * 0.15);
         const valorFinalConDescuentoYEnvio = Math.max(cartTotal - descuentoAhorro, 0) + costoEnvioActual;
+        const formReady = hasValidPostalCode && isMpFormComplete(envioInfo);
 
         const handleTransferWhatsApp = (e) => {
           e.preventDefault();
@@ -2744,6 +2984,118 @@ export default function App() {
                 </div>
               </div>
 
+              {mpStepOpen && (
+                <div className="bg-ore-dark/90 border border-ore-gold/45 rounded-xl p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] uppercase tracking-wider text-ore-gold font-bold">
+                      Datos de envío y contacto
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMpStepOpen(false);
+                        setPostalError('');
+                      }}
+                      className="text-[11px] text-ore-muted hover:text-ore-cream underline cursor-pointer"
+                    >
+                      Volver
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Nombre y Apellido *</label>
+                      <input
+                        type="text"
+                        placeholder="Ej: María Pérez"
+                        value={customerData.name}
+                        onChange={(e) => setCustomerData({ ...customerData, name: e.target.value })}
+                        className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Teléfono / WhatsApp *</label>
+                      <input
+                        type="tel"
+                        placeholder="Ej: 2613737159"
+                        value={customerData.phone}
+                        onChange={(e) => setCustomerData({ ...customerData, phone: e.target.value })}
+                        className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
+                      />
+                    </div>
+                  </div>
+
+                  {(envioInfo.esMendoza || deliveryType === 'domicilio') ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Dirección exacta *</label>
+                        <input
+                          type="text"
+                          placeholder="Calle, número, piso/depto"
+                          value={customerData.address}
+                          onChange={(e) => setCustomerData({ ...customerData, address: e.target.value })}
+                          className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Localidad / Departamento *</label>
+                        <input
+                          type="text"
+                          placeholder={envioInfo.esMendoza ? 'Ej: Godoy Cruz, Mendoza' : 'Localidad o ciudad'}
+                          value={customerData.city}
+                          onChange={(e) => setCustomerData({ ...customerData, city: e.target.value })}
+                          className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Provincia *</label>
+                        <select
+                          value={customerData.province}
+                          onChange={(e) =>
+                            setCustomerData({
+                              ...customerData,
+                              province: e.target.value,
+                              locality: ''
+                            })
+                          }
+                          className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold cursor-pointer"
+                        >
+                          <option value="">Seleccioná una provincia</option>
+                          {Object.keys(PROVINCIAS_LOCALIDADES_AR).map((prov) => (
+                            <option key={prov} value={prov}>
+                              {prov}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Localidad (Sucursal) *</label>
+                        <select
+                          disabled={!customerData.province}
+                          value={customerData.locality}
+                          onChange={(e) => setCustomerData({ ...customerData, locality: e.target.value })}
+                          className={`w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold ${
+                            !customerData.province ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
+                          }`}
+                        >
+                          <option value="">
+                            {customerData.province ? 'Seleccioná una localidad' : 'Primero elegí provincia'}
+                          </option>
+                          {(PROVINCIAS_LOCALIDADES_AR[customerData.province] || []).map((loc) => (
+                            <option key={loc} value={loc}>
+                              {loc}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {postalError && (
                 <p className="text-xs text-red-400 font-medium bg-red-950/40 border border-red-400/40 rounded px-3 py-2">
                   {postalError}
@@ -2771,37 +3123,153 @@ export default function App() {
               </div>
 
               <div className="flex flex-col gap-3 pt-1">
-                <button
-                  type="button"
-                  disabled={!hasValidPostalCode || mpLoading}
-                  onClick={() => handleMercadoPagoDirectPay(cpClean, hasValidPostalCode, costoEnvioActual, envioInfo)}
-                  aria-disabled={!hasValidPostalCode || mpLoading}
-                  className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2.5 ${
-                    hasValidPostalCode && !mpLoading
-                      ? BTN_GOLD_PRIMARY
-                      : 'bg-white/10 text-ore-muted border border-white/15 font-serif uppercase text-xs tracking-[0.18em] font-semibold cursor-not-allowed'
-                  }`}
-                >
-                  <span>{mpLoading ? 'Redirigiendo...' : 'Pagar'}</span>
-                  <MercadoPagoLogo />
-                </button>
+                {!mpStepOpen ? (
+                  <button
+                    type="button"
+                    disabled={!hasValidPostalCode}
+                    onClick={() => {
+                      if (!hasValidPostalCode) {
+                        setPostalError('Indicá tu código postal (mínimo 4 dígitos) para calcular el envío y continuar.');
+                        return;
+                      }
+                      setPostalError('');
+                      setMpStepOpen(true);
+                    }}
+                    aria-disabled={!hasValidPostalCode}
+                    className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2.5 ${
+                      hasValidPostalCode
+                        ? BTN_GOLD_PRIMARY
+                        : 'bg-white/10 text-ore-muted border border-white/15 font-serif uppercase text-xs tracking-[0.18em] font-semibold cursor-not-allowed'
+                    }`}
+                  >
+                    <span>Finalizar compra</span>
+                  </button>
+                ) : (
+                  formReady && (
+                    <button
+                      type="button"
+                      disabled={mpLoading}
+                      onClick={() => handleMercadoPagoDirectPay(cpClean, hasValidPostalCode, costoEnvioActual, envioInfo)}
+                      aria-disabled={mpLoading}
+                      className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2.5 ${
+                        !mpLoading
+                          ? BTN_GOLD_PRIMARY
+                          : 'bg-white/10 text-ore-muted border border-white/15 font-serif uppercase text-xs tracking-[0.18em] font-semibold cursor-not-allowed'
+                      }`}
+                    >
+                      <span>{mpLoading ? 'Redirigiendo...' : 'Pagar'}</span>
+                      <MercadoPagoLogo />
+                    </button>
+                  )
+                )}
 
-                <button
-                  type="button"
-                  onClick={handleTransferWhatsApp}
-                  aria-disabled={!hasValidPostalCode}
-                  className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2.5 ${
-                    hasValidPostalCode
-                      ? BTN_GOLD_OUTLINE
-                      : 'bg-black/25 text-ore-muted border border-white/15 font-serif uppercase text-xs tracking-[0.18em] font-semibold cursor-not-allowed'
-                  }`}
-                >
-                  <span>Transferencia</span>
-                  <WhatsAppLogo className="w-4 h-4 text-emerald-400" />
-                </button>
+                {!mpStepOpen && (
+                  <button
+                    type="button"
+                    onClick={handleTransferWhatsApp}
+                    aria-disabled={!hasValidPostalCode}
+                    className={`w-full py-3.5 px-5 rounded-none flex items-center justify-center gap-2.5 ${
+                      hasValidPostalCode
+                        ? BTN_GOLD_OUTLINE
+                        : 'bg-black/25 text-ore-muted border border-white/15 font-serif uppercase text-xs tracking-[0.18em] font-semibold cursor-not-allowed'
+                    }`}
+                  >
+                    <span>Transferencia</span>
+                    <WhatsAppLogo className="w-4 h-4 text-emerald-400" />
+                  </button>
+                )}
               </div>
 
               {renderProtectedPurchaseNotice()}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* MODAL DE AGRADECIMIENTO AL VOLVER DE MERCADO PAGO */}
+      {thankYouOrder && (() => {
+        const itemsLines = (thankYouOrder.items || []).map((item) => {
+          const detail = item.closure
+            ? ` | Cierre: ${item.closure}`
+            : item.measure
+              ? ` | Medida: ${item.measure}`
+              : '';
+          return `• ${item.qty}x ${item.name} (ORE-${String(item.id).padStart(4, '0')})${detail} - $${Number(item.price * item.qty).toLocaleString('es-AR')}`;
+        });
+
+        const waVoucherMessage = [
+          `¡Hola ORE Joyería! Ya realicé mi pago por Mercado Pago. Adjunto comprobante y detalle de mi pedido *${thankYouOrder.order_code}*:`,
+          '',
+          `*Cliente:* ${thankYouOrder.customer_name} (${thankYouOrder.customer_phone})`,
+          `*Modalidad:* ${thankYouOrder.shipping_label}`,
+          `*Destino:* ${thankYouOrder.customer_address} (CP ${thankYouOrder.postal_code})`,
+          '',
+          '*Productos comprados:*',
+          ...itemsLines,
+          '',
+          `*Envío:* $${Number(thankYouOrder.shipping_cost || 0).toLocaleString('es-AR')}`,
+          `*Valor Final:* $${Number(thankYouOrder.total || 0).toLocaleString('es-AR')}`
+        ].join('\n');
+
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center min-h-screen bg-black/85 backdrop-blur-sm p-4 overflow-y-auto"
+            onClick={() => setThankYouOrder(null)}
+          >
+            <div
+              className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/60 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 relative text-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <CheckCircle size={48} className="text-emerald-400 mx-auto" />
+
+              <div className="space-y-1.5">
+                <span className="text-xs uppercase tracking-[0.22em] text-ore-gold font-semibold">
+                  Pedido {thankYouOrder.order_code}
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl text-ore-cream">
+                  ¡Gracias por tu compra, {thankYouOrder.customer_name}!
+                </h3>
+                <p className="text-xs sm:text-sm text-ore-muted leading-relaxed">
+                  Tu pago fue procesado. Tocá debajo para enviarnos tu comprobante por WhatsApp con el detalle listo.
+                </p>
+              </div>
+
+              <div className="bg-ore-dark/90 border border-white/10 rounded-xl p-4 text-left space-y-2 text-xs">
+                {(thankYouOrder.items || []).map((item, idx) => (
+                  <div key={idx} className="flex justify-between gap-2 text-ore-cream">
+                    <span>{item.qty}x {item.name} (ORE-{String(item.id).padStart(4, '0')})</span>
+                    <span className="text-ore-gold font-semibold">${Number(item.price * item.qty).toLocaleString('es-AR')}</span>
+                  </div>
+                ))}
+                <div className="border-t border-white/10 pt-2 flex justify-between text-ore-muted">
+                  <span>{thankYouOrder.shipping_label}</span>
+                  <span>${Number(thankYouOrder.shipping_cost || 0).toLocaleString('es-AR')}</span>
+                </div>
+                <div className="border-t border-white/10 pt-2 flex justify-between text-ore-gold font-bold text-sm">
+                  <span>Valor Final:</span>
+                  <span>${Number(thankYouOrder.total || 0).toLocaleString('es-AR')}</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <a
+                  href={`https://wa.me/5492613737159?text=${encodeURIComponent(waVoucherMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full py-3.5 px-6 rounded-none inline-flex items-center justify-center gap-2.5 ${BTN_GOLD_PRIMARY}`}
+                >
+                  <WhatsAppLogo />
+                  <span>Enviar comprobante</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setThankYouOrder(null)}
+                  className="text-xs text-ore-muted hover:text-ore-cream uppercase tracking-wider py-1 cursor-pointer"
+                >
+                  Volver a la tienda
+                </button>
+              </div>
             </div>
           </div>
         );
