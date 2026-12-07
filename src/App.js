@@ -600,7 +600,7 @@ export default function App() {
         costo: costoEnvio,
         zona: esGratisMendoza
           ? `Gran Mendoza (CP ${cpClean}) - ¡Envío Local GRATIS (Superaste $50.000)!`
-          : (tipoEntrega === 'domicilio' ? `Gran Mendoza (CP ${cpClean}) - Envío a Domicilio ($7.000)` : `Gran Mendoza (CP ${cpClean}) - Retiro en ORE ($0)`),
+          : (tipoEntrega === 'domicilio' ? `Gran Mendoza (CP ${cpClean}) - Envío a Domicilio ($7.000)` : `Gran Mendoza (CP ${cpClean}) - Retiro en ORE (Gratis)`),
         calculado: true,
         esMendoza: true
       };
@@ -2681,7 +2681,9 @@ export default function App() {
                     className="w-full bg-ore-dark border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold cursor-pointer"
                   >
                     <option value="domicilio">Envío a Domicilio</option>
-                    <option value="sucursal">Sucursal / Retiro</option>
+                    <option value="sucursal">
+                      {envioInfo.esMendoza ? 'Retiro en ORE (Gratis)' : 'Sucursal Andreani'}
+                    </option>
                   </select>
                 </div>
               </div>
