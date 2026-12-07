@@ -592,20 +592,74 @@ export default function App() {
       };
     }
 
-    if (cpNum >= 5500 && cpNum <= 5549) {
+    // ZONA 1: Radio Urbano Cercano marcado en el mapa (Capital, Godoy Cruz, Guaymallén, Las Heras centro, Luzuriaga/Maipú centro)
+    const CPS_ZONA_1_MENDOZA = [
+      5500, // Ciudad de Mendoza (Capital)
+      5501, // Godoy Cruz
+      5503, // Carrodilla / Palmares
+      5504, // Godoy Cruz / Villa Hipódromo
+      5511, // General Gutiérrez / Maipú norte
+      5515, // Maipú centro / Luzuriaga
+      5519, // San José / Dorrego / Pedro Molina (Guaymallén)
+      5521, // Villa Nueva / Guaymallén
+      5523, // Bermejo / El Sauce (Guaymallén)
+      5525, // Buena Nueva (Guaymallén)
+      5539  // Las Heras centro / Cristo Redentor
+    ];
+
+    if (CPS_ZONA_1_MENDOZA.includes(cpNum)) {
       const esGratisMendoza = subtotalCarrito >= 50000;
       const costoEnvio = tipoEntrega === 'domicilio' ? (esGratisMendoza ? 0 : 7000) : 0;
 
       return {
         costo: costoEnvio,
-        zona: esGratisMendoza
-          ? `Gran Mendoza (CP ${cpClean}) - ¡Envío Local GRATIS (Superaste $50.000)!`
-          : (tipoEntrega === 'domicilio' ? `Gran Mendoza (CP ${cpClean}) - Envío a Domicilio ($7.000)` : `Gran Mendoza (CP ${cpClean}) - Retiro en ORE (Gratis)`),
+        zona: tipoEntrega === 'sucursal'
+          ? `Gran Mendoza - Zona 1 (CP ${cpClean}) - Retiro en ORE (Gratis)`
+          : esGratisMendoza
+            ? `Gran Mendoza - Zona 1 (CP ${cpClean}) - ¡Envío Local GRATIS (Superaste $50.000)!`
+            : `Gran Mendoza - Zona 1 (CP ${cpClean}) - Envío a Domicilio ($7.000)`,
         calculado: true,
         esMendoza: true
       };
     }
 
+    // ZONA 2A: Cercanos al perímetro marcado ($8.000 a domicilio / Retiro en ORE Gratis)
+    const CPS_ZONA_2_CERCANA = [
+      5505, // Chacras de Coria
+      5507, // Luján de Cuyo
+      5513, // Coquimbito / Russell (Maipú)
+      5527, // Rodeo de la Cruz / Kilómetro 8 (Guaymallén)
+      5541  // El Plumerillo / El Algarrobal (Las Heras)
+    ];
+
+    if (CPS_ZONA_2_CERCANA.includes(cpNum)) {
+      const costoEnvio = tipoEntrega === 'domicilio' ? 8000 : 0;
+
+      return {
+        costo: costoEnvio,
+        zona: tipoEntrega === 'sucursal'
+          ? `Mendoza - Zona (CP ${cpClean}) - Retiro en ORE (Gratis)`
+          : `Mendoza - Zona Cercana (CP ${cpClean}) - Envío a Domicilio ($8.000)`,
+        calculado: true,
+        esMendoza: true
+      };
+    }
+
+    // ZONA 2B: Resto de Mendoza más alejado ($10.000 a domicilio / Retiro en ORE Gratis)
+    if (cpNum >= 5500 && cpNum <= 5699) {
+      const costoEnvio = tipoEntrega === 'domicilio' ? 10000 : 0;
+
+      return {
+        costo: costoEnvio,
+        zona: tipoEntrega === 'sucursal'
+          ? `Mendoza (CP ${cpClean}) - Retiro en ORE (Gratis)`
+          : `Mendoza - Zona Alejada (CP ${cpClean}) - Envío a Domicilio ($10.000)`,
+        calculado: true,
+        esMendoza: true
+      };
+    }
+
+    // CABA y GBA
     if ((cpNum >= 1000 && cpNum <= 1440) || (cpNum >= 1600 && cpNum <= 1999)) {
       return {
         costo: tipoEntrega === 'domicilio' ? 13900 : 11500,
@@ -615,24 +669,27 @@ export default function App() {
       };
     }
 
+    // Centro / Litoral / Córdoba / Santa Fe / Entre Ríos
     if ((cpNum >= 2000 && cpNum <= 3999) || (cpNum >= 5000 && cpNum <= 5880)) {
       return {
         costo: tipoEntrega === 'domicilio' ? 15200 : 12500,
-        zona: `Centro / Litoral / Paraná (CP ${cpClean}) - Andreani ${tipoEntrega === 'domicilio' ? 'Domicilio' : 'Sucursal'}`,
+        zona: `Centro / Litoral (CP ${cpClean}) - Andreani ${tipoEntrega === 'domicilio' ? 'Domicilio' : 'Sucursal'}`,
         calculado: true,
         esMendoza: false
       };
     }
 
+    // Patagonia
     if (cpNum >= 8300 && cpNum <= 9490) {
       return {
         costo: tipoEntrega === 'domicilio' ? 16000 : 13800,
-        zona: `Patagonia / Ushuaia (CP ${cpClean}) - Andreani ${tipoEntrega === 'domicilio' ? 'Domicilio' : 'Sucursal'}`,
+        zona: `Patagonia (CP ${cpClean}) - Andreani ${tipoEntrega === 'domicilio' ? 'Domicilio' : 'Sucursal'}`,
         calculado: true,
         esMendoza: false
       };
     }
 
+    // Resto del país
     return {
       costo: tipoEntrega === 'domicilio' ? 14500 : 12000,
       zona: `Resto del País (CP ${cpClean}) - Andreani ${tipoEntrega === 'domicilio' ? 'Domicilio' : 'Sucursal'}`,
@@ -640,7 +697,6 @@ export default function App() {
       esMendoza: false
     };
   };
-
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem('ore_cart');
@@ -2254,7 +2310,7 @@ export default function App() {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (adminPin === 'ore2026') {
+                    if (adminPin === 'Francesca#230426') {
                       setIsAdminAuthenticated(true);
                       sessionStorage.setItem('ore_admin_auth', 'true');
                     } else {
