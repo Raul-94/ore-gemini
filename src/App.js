@@ -1339,19 +1339,18 @@ export default function App() {
 
   const isMpFormComplete = (envioInfo) => {
     const hasBasic =
-      customerData.name.trim().length > 0 &&
-      customerData.phone.trim().length > 0;
+      customerData.name.trim().length >= 2 &&
+      customerData.phone.replace(/\D/g, '').length >= 7 &&
+      Boolean(customerData.province) &&
+      Boolean(customerData.locality);
 
     if (!hasBasic) return false;
 
     if (envioInfo?.esMendoza || deliveryType === 'domicilio') {
-      return (
-        customerData.address.trim().length > 0 &&
-        customerData.city.trim().length > 0
-      );
+      return customerData.address.trim().length >= 4;
     }
 
-    return Boolean(customerData.province && customerData.locality);
+    return true;
   };
 
   const handleMercadoPagoDirectPay = async (cpClean, hasValidPostalCode, costoEnvioActual, envioInfo) => {
@@ -1366,18 +1365,25 @@ export default function App() {
       return;
     }
 
-    if (!customerData.name.trim() || !customerData.phone.trim()) {
-      setPostalError('Completá tu nombre y teléfono/WhatsApp para registrar el envío.');
+    const nombreLimpio = String(customerData.name || '').trim();
+    const telefonoLimpio = String(customerData.phone || '').replace(/\D/g, '');
+    const provinciaElegida = String(customerData.province || '').trim();
+    const localidadElegida = String(customerData.locality || customerData.city || '').trim();
+    const direccionLimpia = String(customerData.address || '').trim();
+    const requiereDireccion = Boolean(envioInfo.esMendoza || deliveryType === 'domicilio');
+
+    if (!nombreLimpio || telefonoLimpio.length < 7) {
+      setPostalError('Completá tu nombre y un teléfono/WhatsApp válido para registrar el envío.');
       return;
     }
 
-    if (envioInfo.esMendoza || deliveryType === 'domicilio') {
-      if (!customerData.address.trim() || !customerData.city.trim()) {
-        setPostalError('Completá tu dirección exacta y localidad para registrar el envío.');
-        return;
-      }
-    } else if (!customerData.province || !customerData.locality) {
-      setPostalError('Seleccioná tu provincia y localidad para el envío a sucursal Andreani.');
+    if (!provinciaElegida || !localidadElegida) {
+      setPostalError('Seleccioná tu provincia y localidad para registrar el envío.');
+      return;
+    }
+
+    if (requiereDireccion && direccionLimpia.length < 4) {
+      setPostalError('Completá tu dirección exacta para registrar el envío.');
       return;
     }
 
@@ -1386,39 +1392,37 @@ export default function App() {
 
     const orderCode = `ORE-${Date.now().toString().slice(-6)}`;
     const totalConEnvio = cartTotal + Number(costoEnvioActual || 0);
-    const destinoTexto = (envioInfo.esMendoza || deliveryType === 'domicilio')
-      ? `${customerData.address.trim()}, ${customerData.city.trim()}${
+    const destinoTexto = requiereDireccion
+      ? `${direccionLimpia}, ${localidadElegida}, ${provinciaElegida}${
           deliveryType === 'sucursal' && envioInfo.esMendoza ? ' (Retiro en ORE - Mendoza)' : ''
         }`
-      : `Sucursal Andreani - ${customerData.locality}, ${customerData.province}`;
+      : `Sucursal Andreani - ${localidadElegida}, ${provinciaElegida}`;
 
-    const orderRecord = {
-      order_code: orderCode,
-      customer_name: customerData.name.trim(),
-      customer_phone: customerData.phone.trim(),
-      customer_address: destinoTexto,
-      customer_city: (envioInfo.esMendoza || deliveryType === 'domicilio')
-        ? customerData.city.trim()
-        : (customerData.locality || 'Mendoza'),
-      postal_code: cpClean,
-      delivery_type: deliveryType,
-      shipping_label: envioInfo.zona,
-      shipping_cost: Number(costoEnvioActual || 0),
-      items: cart.map((item) => ({
-        id: item.id,
-        name: item.name || item.title,
-        category: item.category,
-        material: item.material,
-        measure: item.measure || item.size || '',
-        closure: getClosureValue(item),
-        qty: item.qty,
-        price: item.price
-      })),
-      subtotal: cartTotal,
-      total: totalConEnvio,
-      payment_method: 'Mercado Pago',
-      payment_status: 'pending'
-    };
+      const orderRecord = {
+        order_code: orderCode,
+        customer_name: nombreLimpio,
+        customer_phone: telefonoLimpio,
+        customer_address: destinoTexto,
+        customer_city: `${localidadElegida}, ${provinciaElegida}`,
+        postal_code: cpClean,
+        delivery_type: deliveryType,
+        shipping_label: envioInfo.zona,
+        shipping_cost: Number(costoEnvioActual || 0),
+        items: cart.map((item) => ({
+          id: item.id,
+          name: item.name || item.title,
+          category: item.category,
+          material: item.material,
+          measure: item.measure || item.size || '',
+          closure: getClosureValue(item),
+          qty: item.qty,
+          price: item.price
+        })),
+        subtotal: cartTotal,
+        total: totalConEnvio,
+        payment_method: 'Mercado Pago',
+        payment_status: 'pending'
+      };
 
     try {
       await supabase.from('orders').insert([orderRecord]);
@@ -1429,6 +1433,11 @@ export default function App() {
           orderCode,
           customer: {
             ...customerData,
+            name: nombreLimpio,
+            phone: telefonoLimpio,
+            province: provinciaElegida,
+            locality: localidadElegida,
+            city: localidadElegida,
             address: destinoTexto
           },
           items: cart,
@@ -3009,7 +3018,10 @@ export default function App() {
                         type="text"
                         placeholder="Ej: María Pérez"
                         value={customerData.name}
-                        onChange={(e) => setCustomerData({ ...customerData, name: e.target.value })}
+                        onChange={(e) => {
+                          const soloLetras = e.target.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s']/g, '');
+                          setCustomerData({ ...customerData, name: soloLetras });
+                        }}
                         className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
                       />
                     </div>
@@ -3017,86 +3029,89 @@ export default function App() {
                       <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Teléfono / WhatsApp *</label>
                       <input
                         type="tel"
+                        inputMode="numeric"
                         placeholder="Ej: 2613737159"
                         value={customerData.phone}
-                        onChange={(e) => setCustomerData({ ...customerData, phone: e.target.value })}
+                        onChange={(e) => {
+                          const soloNumeros = e.target.value.replace(/\D/g, '');
+                          setCustomerData({ ...customerData, phone: soloNumeros });
+                        }}
                         className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
                       />
                     </div>
                   </div>
-
-                  {(envioInfo.esMendoza || deliveryType === 'domicilio') ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Dirección exacta *</label>
-                        <input
-                          type="text"
-                          placeholder="Calle, número, piso/depto"
-                          value={customerData.address}
-                          onChange={(e) => setCustomerData({ ...customerData, address: e.target.value })}
-                          className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Localidad / Departamento *</label>
-                        <input
-                          type="text"
-                          placeholder={envioInfo.esMendoza ? 'Ej: Godoy Cruz, Mendoza' : 'Localidad o ciudad'}
-                          value={customerData.city}
-                          onChange={(e) => setCustomerData({ ...customerData, city: e.target.value })}
-                          className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Provincia *</label>
-                        <select
-                          value={customerData.province}
-                          onChange={(e) =>
-                            setCustomerData({
-                              ...customerData,
-                              province: e.target.value,
-                              locality: ''
-                            })
-                          }
-                          className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold cursor-pointer"
-                        >
-                          <option value="">Seleccioná una provincia</option>
-                          {Object.keys(PROVINCIAS_LOCALIDADES_AR).map((prov) => (
-                            <option key={prov} value={prov}>
-                              {prov}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Localidad (Sucursal) *</label>
-                        <select
-                          disabled={!customerData.province}
-                          value={customerData.locality}
-                          onChange={(e) => setCustomerData({ ...customerData, locality: e.target.value })}
-                          className={`w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold ${
-                            !customerData.province ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-                          }`}
-                        >
-                          <option value="">
-                            {customerData.province ? 'Seleccioná una localidad' : 'Primero elegí provincia'}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Provincia *</label>
+                      <select
+                        value={customerData.province}
+                        onChange={(e) =>
+                          setCustomerData({
+                            ...customerData,
+                            province: e.target.value,
+                            locality: '',
+                            city: ''
+                          })
+                        }
+                        className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold cursor-pointer"
+                      >
+                        <option value="">Seleccioná una provincia</option>
+                        {Object.keys(PROVINCIAS_LOCALIDADES_AR).map((prov) => (
+                          <option key={prov} value={prov}>
+                            {prov}
                           </option>
-                          {(PROVINCIAS_LOCALIDADES_AR[customerData.province] || []).map((loc) => (
-                            <option key={loc} value={loc}>
-                              {loc}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">
+                        {deliveryType === 'sucursal' && !envioInfo.esMendoza ? 'Localidad (Sucursal) *' : 'Localidad *'}
+                      </label>
+                      <select
+                        disabled={!customerData.province}
+                        value={customerData.locality}
+                        onChange={(e) =>
+                          setCustomerData({
+                            ...customerData,
+                            locality: e.target.value,
+                            city: e.target.value
+                          })
+                        }
+                        className={`w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold ${
+                          !customerData.province ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
+                        }`}
+                      >
+                        <option value="">
+                          {customerData.province ? 'Seleccioná una localidad' : 'Primero elegí provincia'}
+                        </option>
+                        {(PROVINCIAS_LOCALIDADES_AR[customerData.province] || []).map((loc) => (
+                          <option key={loc} value={loc}>
+                            {loc}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {(envioInfo.esMendoza || deliveryType === 'domicilio') && (
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-wider text-ore-muted mb-1">Dirección exacta *</label>
+                      <input
+                        type="text"
+                        placeholder="Calle, número, piso/depto"
+                        value={customerData.address}
+                        onChange={(e) => setCustomerData({ ...customerData, address: e.target.value })}
+                        className="w-full bg-ore-card border border-white/15 rounded p-2.5 text-sm text-ore-cream focus:outline-none focus:border-ore-gold"
+                      />
                     </div>
                   )}
+            
                 </div>
               )}
 
               {postalError && (
+              
                 <p className="text-xs text-red-400 font-medium bg-red-950/40 border border-red-400/40 rounded px-3 py-2">
                   {postalError}
                 </p>
