@@ -463,11 +463,19 @@ function ChristmasHeaderGarland({ onGoShop }) {
                 </p>
                 <p>
                 <strong className="text-ore-gold font-bold">
-                  Aros de Plata 925 DE REGALO!!
+                Aros de Plata 925 DE REGALO!!
                 </strong>
               </p>
               <p className="text-xs text-ore-muted">
-                CODIGO: MIPRIMERACOMPRA {'\u2728'} Lo envias al compartir el comprobante de tu compra.
+                CODIGO: 
+                </p>
+                <p>
+                <strong className="text-ore-gold font-bold">
+                #MIPRIMERACOMPRA
+                </strong>
+                </p>
+                <p className="text-xs text-ore-muted">
+                Lo envias al compartir el comprobante de tu compra.
               </p>
               </div>
 
@@ -2948,7 +2956,7 @@ export default function App() {
                     </div>
                     <div className="border-b border-white/5 pb-2.5">
                       <div className="flex justify-between text-ore-gold font-semibold">
-                        <span>50 – 55 cm (Largo Estándar / Princesa)</span>
+                        <span>50 – 55 cm (Largo Estándar)</span>
                         <span className="font-mono text-xs">Versátil</span>
                       </div>
                       <p className="text-ore-muted text-xs mt-1 leading-relaxed">
