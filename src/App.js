@@ -36,11 +36,11 @@ function ChristmasMotionOverlay({ snowCount = 24 }) {
   );
 
   const ornaments = [
-    { id: 'orn-1', symbol: '?', left: '9%', duration: '13s', delay: '-2s', size: '13px' },
-    { id: 'orn-2', symbol: '?', left: '24%', duration: '15s', delay: '-6s', size: '12px' },
-    { id: 'orn-3', symbol: '?', left: '52%', duration: '12s', delay: '-4s', size: '14px' },
-    { id: 'orn-4', symbol: '?', left: '74%', duration: '16s', delay: '-8s', size: '12px' },
-    { id: 'orn-5', symbol: '?', left: '89%', duration: '14s', delay: '-5s', size: '13px' },
+    { id: 'orn-1', symbol: '\u2728', left: '9%', duration: '13s', delay: '-2s', size: '13px' },
+    { id: 'orn-2', symbol: '\u2728', left: '24%', duration: '15s', delay: '-6s', size: '12px' },
+    { id: 'orn-3', symbol: '\u2728', left: '52%', duration: '12s', delay: '-4s', size: '14px' },
+    { id: 'orn-4', symbol: '\u2728', left: '74%', duration: '16s', delay: '-8s', size: '12px' },
+    { id: 'orn-5', symbol: '\u2728', left: '89%', duration: '14s', delay: '-5s', size: '13px' },
   ];
 
   return (
@@ -136,7 +136,7 @@ function ChristmasRotatingBanner({ messages = [] }) {
           visible ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        ? {messages[activeIndex]} ?
+        {'\u2728'} {messages[activeIndex]} {'\u2728'}
       </span>
     </div>
   );
@@ -337,7 +337,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
         >
           {sleighHovered && !sleighModalOpen && (
             <div className="mb-1 px-2.5 py-0.5 rounded-full bg-ore-card/95 border border-ore-gold/70 text-[11px] font-semibold tracking-wider text-ore-gold whitespace-nowrap shadow-lg text-center">
-              ? Tocá el regalo para ver tu sorpresa ?
+              {'\u2728'} Tocá el regalo para ver tu sorpresa {'\u2728'}
             </div>
           )}
 
@@ -450,7 +450,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
 
             <div className="space-y-2">
               <span className="text-xs uppercase tracking-[0.22em] text-ore-gold font-semibold">
-                ? Felices Fiestas • ORE Joyería ?
+                {'\u2728'} Felices Fiestas • ORE Joyería {'\u2728'}
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-ore-cream leading-snug">
                 Felices Fiestas te desea ORE Joyería
@@ -460,14 +460,16 @@ function ChristmasHeaderGarland({ onGoShop }) {
             <div className="bg-ore-dark/90 border border-ore-gold/35 rounded-xl p-5 space-y-2">
               <p className="text-sm sm:text-base text-ore-cream leading-relaxed">
                 Tenemos un regalo para vos: con tu primera compra te llevás unos{' '}
+                </p>
+                <p>
                 <strong className="text-ore-gold font-bold">
                   Aros de Plata 925 DE REGALO!!
                 </strong>
               </p>
               <p className="text-xs text-ore-muted">
-                Válido en tu primera compra • Stock sujeto a disponibilidad.
+                CODIGO: MIPRIMERACOMPRA {'\u2728'} Lo envias al compartir el comprobante de tu compra.
               </p>
-            </div>
+              </div>
 
             <div className="flex flex-col items-center gap-3 pt-1">
               {onGoShop && (
@@ -1108,9 +1110,8 @@ export default function App() {
   const renderProtectedPurchaseNotice = () => (
     <div className="pt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-ore-cream/90">
       <span className="font-serif uppercase tracking-[0.14em] text-ore-gold font-bold">
-        Compra protegida
+        Compra protegida:
       </span>
-      <span className="text-ore-gold/80" aria-hidden="true">•</span>
       <span className="text-ore-cream/85 font-medium">Pago encriptado</span>
       <span className="text-ore-gold/80" aria-hidden="true">•</span>
       <span className="text-ore-cream/85 font-medium">Envío asegurado</span>
@@ -1676,17 +1677,17 @@ export default function App() {
       <main className="flex-grow">
         {currentView === 'home' && (
           <div>
-            <section className="relative min-h-[82vh] flex items-end md:items-center justify-center md:justify-start text-center md:text-left px-4 sm:px-10 lg:px-20 pt-24 pb-12 md:py-16 overflow-hidden">
-              <div className="absolute inset-0 z-0">
+            <section className="relative h-[580px] sm:h-[640px] md:h-[82svh] flex items-end md:items-center justify-center md:justify-start text-center md:text-left px-4 sm:px-10 lg:px-20 pt-24 pb-12 md:py-16 overflow-hidden">
+              <div className="absolute inset-0 z-0 overflow-hidden">
                 <img
                   src={HERO_CEL_IMAGE}
                   alt="Joyería ORE"
-                  className="w-full h-full object-cover object-top md:hidden opacity-95"
+                  className="w-full h-full object-cover object-center md:hidden opacity-95 select-none"
                 />
                 <img
                   src={HERO_PC_IMAGE}
                   alt="Joyería ORE"
-                  className="hidden md:block w-full h-full object-cover object-right opacity-95"
+                  className="hidden md:block w-full h-full object-cover object-right opacity-95 select-none"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/55 md:to-black/15"></div>
               </div>
@@ -1786,7 +1787,7 @@ export default function App() {
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-ore-card p-5 rounded-lg border border-ore-gold/30">
                     <div>
                       <span className="text-[11px] uppercase tracking-[0.2em] text-ore-gold font-semibold">
-                        Colección Completa • Ordenado por menor precio
+                        Colección Completa {'\u2728'}
                       </span>
                       <h2 className="font-serif text-2xl sm:text-3xl text-ore-cream mt-0.5">
                         {collectionCategory === 'Todos' ? 'Toda la Colección' : collectionCategory}
@@ -2053,7 +2054,7 @@ export default function App() {
                       </div>
 
                       <div className="inline-block bg-ore-gold/10 border border-ore-gold/30 px-3 py-1 rounded text-xs text-ore-gold font-medium">
-                        ? 15% de descuento abonando por transferencia o efectivo: <strong className="font-bold">${Math.round(selectedProduct.price * 0.85).toLocaleString('es-AR')}</strong>
+                        {'\u2728'} 15% de descuento abonando por transferencia o efectivo: <strong className="font-bold">${Math.round(selectedProduct.price * 0.85).toLocaleString('es-AR')}</strong>
                       </div>
                     </div>
 
@@ -2070,18 +2071,18 @@ export default function App() {
                         }
 
                         if (stockActual === 1) {
-                          return (
-                            <p className="text-xs text-ore-gold flex items-center gap-1.5 font-medium">
-                              <span>?</span> Pieza única disponible en taller — Lista para entrega inmediata.
-                            </p>
+                            return (
+                              <p className="text-xs text-ore-gold flex items-center gap-1.5 font-medium">
+                                <span>{'\u2728'}</span> Pieza única disponible — Lista para entrega inmediata.
+                              </p>
                           );
                         }
 
                         if (stockActual <= 3) {
                           return (
-                            <p className="text-xs text-amber-400 flex items-center gap-1.5 font-medium">
-                              <span>?</span> Disponibilidad limitada: Quedan solo {stockActual} unidades.
-                            </p>
+                              <p className="text-xs text-amber-400 flex items-center gap-1.5 font-medium">
+                                <span>{'\u2728'}</span> Disponibilidad limitada: Quedan solo {stockActual} unidades.
+                              </p>
                           );
                         }
 
@@ -2662,19 +2663,6 @@ export default function App() {
               </li>
             </ul>
           </div>
-
-          <div className="space-y-2">
-            <h4 className="font-serif text-xs uppercase tracking-[0.2em] text-ore-gold font-semibold">Gestión</h4>
-            <p className="text-xs text-ore-muted leading-relaxed">
-              Acceso reservado para administración de inventario, categorías, materiales y tasaciones.
-            </p>
-            <button
-              onClick={() => navigateToView('admin')}
-              className="mt-2 inline-flex items-center gap-1.5 text-xs text-ore-gold hover:underline cursor-pointer"
-            >
-              <Lock size={12} /> Acceso Panel Admin
-            </button>
-          </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-ore-muted gap-2">
@@ -2809,7 +2797,6 @@ export default function App() {
             {cart.length > 0 && (
               <div className="border-t border-white/10 pt-4 mt-5 space-y-3">
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-ore-muted">Valor real</span>
                   <span className="text-lg font-bold text-ore-gold">${cartTotal.toLocaleString('es-AR')}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs text-ore-gold bg-ore-gold/10 px-3 py-2 rounded border border-ore-gold/25">
@@ -2837,46 +2824,225 @@ export default function App() {
       )}
 
       {/* MODAL DE GUÍA DE TALLES Y LARGOS */}
-      {sizeModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center min-h-screen bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
-          onClick={() => setSizeModalOpen(false)}
-        >
-          <div
-            className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/40 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 relative text-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
+      {sizeModalOpen && selectedProduct && (() => {
+        const catText = `${selectedProduct.category || ''} ${selectedProduct.name || ''}`.toLowerCase();
+        const isEarringOrAbridorModal =
+          isEarringOrAbbridorItem(selectedProduct) ||
+          catText.includes('aro') ||
+          catText.includes('abridor');
+
+        if (isEarringOrAbridorModal) {
+          const closureLabel = getClosureValue(selectedProduct) || 'Consultar disponibilidad';
+          return (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center min-h-screen bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
               onClick={() => setSizeModalOpen(false)}
-              className="absolute top-4 right-4 text-ore-muted hover:text-ore-gold p-1 transition cursor-pointer"
             >
-              <X size={20} />
-            </button>
+              <div
+                className="w-full max-w-md my-auto bg-ore-card border border-ore-gold/50 rounded-2xl p-6 sm:p-7 shadow-2xl space-y-5 relative text-sm"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSizeModalOpen(false)}
+                  aria-label="Cerrar"
+                  className="absolute top-4 right-4 text-ore-muted hover:text-ore-gold p-1 transition cursor-pointer"
+                >
+                  <X size={20} />
+                </button>
 
-            <h3 className="font-serif text-2xl text-ore-cream">Guía de Medidas y Talles</h3>
-            <p className="text-ore-muted leading-relaxed text-xs sm:text-sm">
-              Si tenés dudas sobre la medida exacta de un anillo, cadena o pulsera, podés consultarnos con tu medida en milímetros o centímetros y te asesoramos sin cargo.
-            </p>
+                <div className="space-y-1">
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-ore-gold font-semibold">
+                    {selectedProduct.category || 'Aros / Abridores'}
+                  </span>
+                  <h3 className="font-serif text-2xl text-ore-cream">Tipo de Cierre</h3>
+                </div>
 
-            <div className="bg-ore-dark p-4 rounded-lg border border-white/10 space-y-2 text-xs sm:text-sm">
-              <p className="text-ore-gold font-semibold uppercase tracking-wider text-xs">Referencias habituales</p>
-              <p className="text-ore-cream/90">• Cadenas: 40–45 cm (al cuello), 50–55 cm (media), 60 cm (larga).</p>
-              <p className="text-ore-cream/90">• Pulseras: 17–19 cm (estándar mujer / hombre según modelo).</p>
-              <p className="text-ore-cream/90">• Anillos: medí el diámetro interno de un anillo que ya te quede cómodo.</p>
+                <div className="bg-ore-dark/90 border border-ore-gold/30 rounded-xl p-4 flex items-center justify-between gap-3">
+                  <span className="text-xs uppercase tracking-wider text-ore-muted">Sistema de sujeción</span>
+                  <strong className="font-serif text-base text-ore-gold">{closureLabel}</strong>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSizeModalOpen(false)}
+                  className={`w-full py-3 rounded-none ${BTN_GOLD_PRIMARY}`}
+                >
+                  Entendido
+                </button>
+              </div>
             </div>
+          );
+        }
 
-            <button
-              type="button"
-              onClick={() => setSizeModalOpen(false)}
-              className={`w-full py-3 rounded-none ${BTN_GOLD_PRIMARY}`}
+        const isRingModal =
+          catText.includes('anillo') ||
+          catText.includes('alianza') ||
+          catText.includes('solitario');
+
+        const isBraceletModal =
+          catText.includes('pulsera') ||
+          catText.includes('esclava') ||
+          catText.includes('brazalete');
+
+        const isChainModal =
+          catText.includes('cadena') ||
+          catText.includes('gargantilla') ||
+          catText.includes('collar');
+
+        const guideTitle = isRingModal
+          ? 'Guía de Talle para Anillos'
+          : isBraceletModal
+            ? 'Guía de Largos para Pulseras'
+            : isChainModal
+              ? 'Guía de Largos de Alta Joyería'
+              : 'Guía de Medidas y Talles';
+
+        const guideSubtitle = isRingModal
+          ? 'Precisión en cada milímetro'
+          : isBraceletModal
+            ? 'Caída equilibrada y confort diario'
+            : isChainModal
+              ? 'Proporción y caída en el escote'
+              : 'Asesoramiento ORE Joyería';
+
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center min-h-screen bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+            onClick={() => setSizeModalOpen(false)}
+          >
+            <div
+              className="w-full max-w-lg my-auto bg-ore-card border border-ore-gold/50 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 relative text-sm"
+              onClick={(e) => e.stopPropagation()}
             >
-              Entendido
-            </button>
-          </div>
-        </div>
-      )}
+              <button
+                type="button"
+                onClick={() => setSizeModalOpen(false)}
+                aria-label="Cerrar guía de talles"
+                className="absolute top-4 right-4 text-ore-muted hover:text-ore-gold p-1 transition cursor-pointer"
+              >
+                <X size={20} />
+              </button>
 
+              <div className="space-y-1 pr-6">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-ore-gold font-semibold">
+                  {guideSubtitle}
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl text-ore-cream">{guideTitle}</h3>
+              </div>
+
+              {isChainModal && (
+                <div className="space-y-3 text-xs sm:text-sm">
+                  <p className="text-ore-cream/85 leading-relaxed">
+                    En alta joyería, el largo de una cadena define cómo dialoga con el cuello, la clavícula y el corte de la prenda. Elegí el largo según la caída deseada:
+                  </p>
+                  <div className="bg-ore-dark/90 border border-white/10 rounded-xl p-4 space-y-3">
+                    <div className="border-b border-white/5 pb-2.5">
+                      <div className="flex justify-between text-ore-gold font-semibold">
+                        <span>40 – 45 cm (Choker / Gargantilla)</span>
+                        <span className="font-mono text-xs">Clásico</span>
+                      </div>
+                      <p className="text-ore-muted text-xs mt-1 leading-relaxed">
+                        Se posa cerca de la base del cuello o sobre la clavícula. Ideal para cuellos abiertos, camisas desabotonadas o dijes delicados de presencia sutil.
+                      </p>
+                    </div>
+                    <div className="border-b border-white/5 pb-2.5">
+                      <div className="flex justify-between text-ore-gold font-semibold">
+                        <span>50 – 55 cm (Largo Estándar / Princesa)</span>
+                        <span className="font-mono text-xs">Versátil</span>
+                      </div>
+                      <p className="text-ore-muted text-xs mt-1 leading-relaxed">
+                        El largo más equilibrado y pedido en joyería fina: cae justo por debajo de la clavícula. Realza tanto piezas solas como colgantes medianos.
+                      </p>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-ore-gold font-semibold">
+                        <span>60 cm o más (Largo / Matiné)</span>
+                        <span className="font-mono text-xs">Editorial</span>
+                      </div>
+                      <p className="text-ore-muted text-xs mt-1 leading-relaxed">
+                        Desciende hacia el centro del pecho. Aporta fluidez y distinción sobre prendas cerradas, tejidos finos o en superposición con cadenas más cortas.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {isRingModal && (
+                <div className="space-y-3 text-xs sm:text-sm">
+                  <p className="text-ore-cream/85 leading-relaxed">
+                    Para conocer tu talle con exactitud, medí el <strong className="text-ore-gold font-semibold">diámetro interno</strong> (de borde a borde interior, sin contar el metal) de un anillo que ya te resulte cómodo en ese mismo dedo:
+                  </p>
+                  <div className="bg-ore-dark/90 border border-white/10 rounded-xl p-4 space-y-2.5 text-xs">
+                    <p className="text-ore-gold font-semibold uppercase tracking-wider">Cómo tomar la medida en 3 pasos</p>
+                    <p className="text-ore-cream/90 leading-relaxed">
+                      <strong className="text-ore-gold">1.</strong> Apoyá el anillo sobre una regla o calibre milimetrado y medí únicamente el espacio vacío interior en milímetros (mm).
+                    </p>
+                    <p className="text-ore-cream/90 leading-relaxed">
+                      <strong className="text-ore-gold">2.</strong> Evitá medir con hilo o cinta métrica blanda, ya que la tensión puede alterar el resultado.
+                    </p>
+                    <p className="text-ore-cream/90 leading-relaxed">
+                      <strong className="text-ore-gold">3.</strong> Si dudás entre dos medidas o el anillo es ancho, elegí el talle superior para mayor comodidad.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {isBraceletModal && (
+                <div className="space-y-3 text-xs sm:text-sm">
+                  <p className="text-ore-cream/85 leading-relaxed">
+                    El largo ideal de una pulsera depende del contorno de tu muñeca y de qué tan holgada quieras que caiga la pieza:
+                  </p>
+                  <div className="bg-ore-dark/90 border border-white/10 rounded-xl p-4 space-y-3">
+                    <div className="border-b border-white/5 pb-2.5">
+                      <div className="flex justify-between text-ore-gold font-semibold">
+                        <span>16 – 17.5 cm (Ajuste ceñido / Muñeca fina)</span>
+                      </div>
+                      <p className="text-ore-muted text-xs mt-1 leading-relaxed">
+                        Acompaña la muñeca sin desplazarse en exceso. Recomendado para eslabones finos, modelos delicados o uso cotidiano discreto.
+                      </p>
+                    </div>
+                    <div className="border-b border-white/5 pb-2.5">
+                      <div className="flex justify-between text-ore-gold font-semibold">
+                        <span>18 – 19.5 cm (Caída clásica / Estándar)</span>
+                      </div>
+                      <p className="text-ore-muted text-xs mt-1 leading-relaxed">
+                        Deja una holgura cómoda de 1 a 1.5 cm sobre el contorno de la muñeca, permitiendo movimiento natural sin apretar.
+                      </p>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-ore-gold font-semibold">
+                        <span>20 – 22 cm (Holgada / Muñeca amplia)</span>
+                      </div>
+                      <p className="text-ore-muted text-xs mt-1 leading-relaxed">
+                        Ideal para muñecas más anchas o para quienes prefieren una caída suelta y con mayor presencia.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {!isChainModal && !isRingModal && !isBraceletModal && (
+                <p className="text-ore-cream/85 leading-relaxed text-xs sm:text-sm">
+                  Si tenés dudas sobre la medida exacta de esta pieza, podés consultarnos con tu medida en milímetros o centímetros y te asesoramos sin cargo.
+                </p>
+              )}
+
+              <p className="text-[11px] text-ore-muted leading-relaxed">
+                ¿Seguís con dudas? Escribinos con la medida en mm o cm y nuestro equipo te asesora antes de confirmar.
+              </p>
+
+              <button
+                type="button"
+                onClick={() => setSizeModalOpen(false)}
+                className={`w-full py-3 rounded-none ${BTN_GOLD_PRIMARY}`}
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        );
+      })()}
       {/* MODAL DE CHECKOUT Y ENVÍO */}
       {checkoutModalOpen && (() => {
         const cpClean = (postalCode || '').replace(/\D/g, '');
@@ -3132,7 +3298,7 @@ export default function App() {
                   <span>{hasValidPostalCode ? `$${valorFinalConEnvio.toLocaleString('es-AR')}` : 'Ingresá tu CP'}</span>
                 </div>
                 <div className="flex justify-between text-emerald-300 text-xs sm:text-sm font-semibold">
-                  <span>Valor Final Transferencia (-${descuentoAhorro.toLocaleString('es-AR')}):</span>
+                  <span>Valor Por Transferencia (-${descuentoAhorro.toLocaleString('es-AR')}):</span>
                   <span>{hasValidPostalCode ? `$${valorFinalConDescuentoYEnvio.toLocaleString('es-AR')}` : 'Ingresá tu CP'}</span>
                 </div>
               </div>
