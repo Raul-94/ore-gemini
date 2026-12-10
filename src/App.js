@@ -979,6 +979,22 @@ export default function App() {
     const orderParam = searchParams.get('order') || hashParams.get('order');
 
     if (mpStatus === 'success') {
+      const resolvedCode = orderParam || (() => {
+        try {
+          return JSON.parse(localStorage.getItem('ore_last_order') || '{}')?.order_code;
+        } catch {
+          return null;
+        }
+      })();
+
+      if (resolvedCode) {
+        supabase.functions
+          .invoke('quick-responder', {
+            body: { action: 'confirm_order', orderCode: resolvedCode }
+          })
+          .catch(() => {});
+      }
+
       try {
         const savedOrderRaw = localStorage.getItem('ore_last_order');
         const savedOrder = savedOrderRaw ? JSON.parse(savedOrderRaw) : null;
