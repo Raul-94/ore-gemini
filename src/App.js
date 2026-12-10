@@ -187,7 +187,7 @@ function ChristmasHeaderGarland({ onGoShop }) {
     <>
       <div
         aria-hidden="false"
-        className="pointer-events-none absolute top-full left-0 right-0 h-16 overflow-visible z-30 select-none"
+        className="pointer-events-none absolute top-full left-0 right-0 h-16 overflow-x-clip z-30 select-none"
       >
         <style>{`
           @keyframes orePineBulbTwinkle {
@@ -1479,7 +1479,7 @@ export default function App() {
   const shippingRemaining = Math.max(freeShippingGoal - cartTotal, 0);
 
   return (
-    <div className="min-h-screen bg-ore-dark text-ore-cream flex flex-col font-sans selection:bg-ore-gold selection:text-ore-dark">
+      <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-ore-dark text-ore-cream flex flex-col font-sans selection:bg-ore-gold selection:text-ore-dark">
       {/* [NAVIDAD - 2 ACTIVACION] NIEVE Y DECORACIONES EN MOVIMIENTO */}
       <ChristmasMotionOverlay snowCount={24} />
 
@@ -1685,12 +1685,12 @@ export default function App() {
       <main className="flex-grow">
         {currentView === 'home' && (
           <div>
-            <section className="relative h-[580px] sm:h-[640px] md:h-[82svh] flex items-end md:items-center justify-center md:justify-start text-center md:text-left px-4 sm:px-10 lg:px-20 pt-24 pb-12 md:py-16 overflow-hidden">
+            <section className="relative min-h-[540px] sm:min-h-[620px] md:h-[82svh] flex items-end md:items-center justify-center md:justify-start text-center md:text-left px-4 sm:px-10 lg:px-20 pt-24 pb-10 md:py-16 overflow-hidden">
               <div className="absolute inset-0 z-0 overflow-hidden">
                 <img
                   src={HERO_CEL_IMAGE}
                   alt="Joyería ORE"
-                  className="w-full h-full object-cover object-center md:hidden opacity-95 select-none"
+                  className="w-full h-full object-cover object-top md:hidden opacity-95 select-none"
                 />
                 <img
                   src={HERO_PC_IMAGE}
@@ -1700,7 +1700,7 @@ export default function App() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/55 md:to-black/15"></div>
               </div>
 
-              <div className="relative z-10 w-full max-w-xl space-y-5 md:space-y-6 mt-44 md:mt-0">
+              <div className="relative z-10 w-full max-w-xl space-y-5 md:space-y-6 mt-24 md:mt-0">
                 <span className="text-ore-gold uppercase tracking-[0.28em] text-xs font-semibold block">
                   Tu Joyería Online de Confianza
                 </span>
